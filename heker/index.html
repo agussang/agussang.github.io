@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>KISAH SI HEKER SIAL — Honeypot Intelligence Report</title>
+<meta name="description" content="Komik investigasi honeypot: rekonstruksi 7 hari serangan dari fingerprint, timeline, dan jejak digital seorang attacker yang gagal.">
+<meta name="author" content="masgus">
+<meta name="theme-color" content="#0a0a14">
+<meta property="og:title" content="KISAH SI HEKER SIAL — Honeypot Intelligence Report">
+<meta property="og:description" content="Rekonstruksi serangan dari data honeypot — fingerprint, jam serang, dan ironi seorang heker yang ketahuan sendiri.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230a0a14'/><text x='32' y='44' font-family='monospace' font-size='38' font-weight='900' text-anchor='middle' fill='%2300ff88'>%26gt;_</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#0a0a14;
+  color:#e0e0e0;
+  font-family:'Comic Neue',cursive,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ========== LOADING SCREEN ========== */
+#loading-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:#0a0a14;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .6s,visibility .6s;
+}
+#loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loading-title{
+  font-family:'Bangers',cursive;font-size:clamp(1.6rem,4vw,3rem);
+  color:#ff3355;letter-spacing:2px;
+  animation:glitch .8s infinite alternate;
+}
+.loading-sub{
+  font-family:'JetBrains Mono',monospace;font-size:clamp(.7rem,1.5vw,1rem);
+  color:#00ff88;margin-top:12px;
+  animation:blink 1s steps(2) infinite;
+}
+.loading-bar-wrap{
+  width:min(320px,80vw);height:6px;background:#1a1a2e;border-radius:3px;margin-top:24px;overflow:hidden;
+}
+.loading-bar{
+  height:100%;width:0;background:linear-gradient(90deg,#00ff88,#ffaa00,#ff3355);
+  border-radius:3px;animation:load-progress 2.2s ease-in-out forwards;
+}
+@keyframes load-progress{0%{width:0}40%{width:55%}70%{width:78%}100%{width:100%}}
+@keyframes glitch{0%{text-shadow:2px 0 #00ff88,-2px 0 #ff3355}100%{text-shadow:-1px 0 #ffaa00,1px 0 #00aaff}}
+@keyframes blink{50%{opacity:0}}
+
+/* ========== HALFTONE BG ========== */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:16px 16px;
+}
+
+/* ========== MAIN CONTAINER ========== */
+.comic-container{
+  position:relative;z-index:1;
+  max-width:860px;margin:0 auto;padding:20px 12px 80px;
+}
+
+/* ========== TIMELINE LINE ========== */
+.comic-container::before{
+  content:'';position:absolute;left:28px;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,transparent,#ffaa00 5%,#ffaa00 95%,transparent);
+  z-index:0;
+}
+@media(max-width:600px){.comic-container::before{left:10px;width:2px}}
+
+/* ========== PANEL ========== */
+.panel{
+  position:relative;
+  background:#12121f;
+  border:3px solid #2a2a44;
+  border-radius:12px;
+  margin:40px 0 40px 48px;
+  padding:28px 24px;
+  box-shadow:6px 6px 0 #000,0 0 30px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(60px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.panel.visible{opacity:1;transform:translateY(0)}
+.panel::before{
+  content:'';position:absolute;left:-32px;top:30px;
+  width:16px;height:16px;border-radius:50%;
+  background:#ffaa00;border:3px solid #0a0a14;
+  z-index:2;
+}
+@media(max-width:600px){
+  .panel{margin-left:28px;padding:18px 14px}
+  .panel::before{left:-22px;width:12px;height:12px}
+}
+
+/* ========== PANEL TITLE ========== */
+.panel-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(1.4rem,3.5vw,2.2rem);
+  color:#ffaa00;
+  text-shadow:2px 2px 0 #000;
+  margin-bottom:16px;
+  border-bottom:2px dashed #2a2a44;
+  padding-bottom:10px;
+}
+.panel-title.red{color:#ff3355}
+.panel-title.green{color:#00ff88}
+.panel-title.cyan{color:#00ddff}
+
+/* ========== COVER PANEL ========== */
+.cover-panel{
+  text-align:center;
+  background:linear-gradient(180deg,#0d0d1a 0%,#1a0a20 50%,#0d0d1a 100%);
+  border:4px solid #ff3355;
+  box-shadow:6px 6px 0 #000,0 0 60px rgba(255,51,85,.15);
+  padding:40px 24px;
+}
+.cover-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(2.2rem,6vw,4rem);
+  color:#ff3355;
+  text-shadow:3px 3px 0 #000,0 0 20px rgba(255,51,85,.4);
+  letter-spacing:3px;
+  line-height:1.1;
+}
+.cover-subtitle{
+  font-family:'Comic Neue',cursive;font-size:clamp(.9rem,2vw,1.3rem);
+  color:#aaa;margin-top:8px;
+}
+.cover-meta{
+  font-family:'JetBrains Mono',monospace;font-size:clamp(.65rem,1.2vw,.85rem);
+  color:#ffaa00;margin-top:16px;line-height:1.8;
+}
+.stamp{
+  display:inline-block;
+  border:3px solid #ff3355;
+  color:#ff3355;
+  font-family:'Bangers',cursive;
+  font-size:clamp(.8rem,1.8vw,1.1rem);
+  padding:6px 18px;
+  transform:rotate(-8deg);
+  margin-top:20px;
+  opacity:.8;
+  letter-spacing:2px;
+}
+
+/* ========== SCENE (SVG + TEXT AREA) ========== */
+.scene{
+  display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.scene svg{flex-shrink:0}
+@media(max-width:600px){
+  .scene{flex-direction:column;align-items:center}
+  .scene svg{width:100%!important;max-width:340px}
+}
+
+/* ========== SPEECH & THOUGHT BUBBLES ========== */
+.bubble{
+  position:relative;
+  background:#1e1e33;
+  border:2px solid #3a3a55;
+  border-radius:18px;
+  padding:12px 16px;
+  margin:10px 0;
+  font-size:clamp(.85rem,1.6vw,1rem);
+  line-height:1.5;
+  max-width:520px;
+}
+.bubble::after{
+  content:'';position:absolute;bottom:-12px;left:30px;
+  border:8px solid transparent;border-top-color:#3a3a55;
+}
+.bubble.heker{border-color:#00ff88;background:#0d1a15}
+.bubble.heker::after{border-top-color:#00ff88}
+.bubble.honeypot{border-color:#ffaa00;background:#1a1508}
+.bubble.honeypot::after{border-top-color:#ffaa00}
+.bubble.soc{border-color:#00aaff;background:#0a1520}
+.bubble.soc::after{border-top-color:#00aaff}
+.bubble.thought{
+  border-radius:50%;padding:14px 20px;border-style:dashed;
+}
+.bubble.thought::after{
+  border:none;bottom:-18px;left:24px;
+  width:8px;height:8px;border-radius:50%;
+  background:#3a3a55;
+  box-shadow:8px 6px 0 4px #3a3a55;
+}
+.bubble .speaker{
+  font-family:'Bangers',cursive;font-size:.85rem;
+  display:block;margin-bottom:4px;
+}
+.bubble.heker .speaker{color:#00ff88}
+.bubble.honeypot .speaker{color:#ffaa00}
+.bubble.soc .speaker{color:#00aaff}
+
+/* ========== TERMINAL / DATA BOX ========== */
+.terminal{
+  background:#0a0a14;
+  border:1px solid #1a3a1a;
+  border-radius:8px;
+  padding:14px 16px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(.65rem,1.2vw,.82rem);
+  color:#00ff88;
+  line-height:1.7;
+  margin:14px 0;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+}
+.terminal .highlight{color:#ffaa00}
+.terminal .red{color:#ff3355}
+.terminal .cyan{color:#00ddff}
+.terminal .dim{color:#555}
+
+/* ========== DEVICE CARDS ========== */
+.device-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;margin:14px 0;
+}
+.device-card{
+  background:#0f0f1e;
+  border-left:4px solid #00aaff;
+  border-radius:6px;
+  padding:12px 14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(.6rem,1.1vw,.73rem);
+  line-height:1.6;
+  color:#bbb;
+}
+.device-card .device-name{
+  font-family:'Bangers',cursive;font-size:1rem;
+  margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.device-card.vm{border-left-color:#ff3355}
+.device-card.vm .device-name{color:#ff3355}
+.device-card.privacy{border-left-color:#ffaa00}
+.device-card.privacy .device-name{color:#ffaa00}
+.device-card.touch{border-left-color:#00ddff}
+.device-card.touch .device-name{color:#00ddff}
+.device-card.chrome{border-left-color:#00ff88}
+.device-card.chrome .device-name{color:#00ff88}
+.badge{
+  display:inline-block;font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;padding:2px 6px;border-radius:3px;
+  color:#fff;font-weight:700;vertical-align:middle;
+}
+.badge.red{background:#ff3355}
+.badge.amber{background:#cc8800}
+.badge.cyan{background:#0099aa}
+
+/* ========== SOUND EFFECTS ========== */
+.sfx{
+  font-family:'Bangers',cursive;
+  display:inline-block;
+  font-size:clamp(1.4rem,3vw,2.4rem);
+  -webkit-text-stroke:2px #000;
+  text-shadow:3px 3px 0 #000;
+  margin:8px;
+}
+.sfx.green{color:#00ff88}
+.sfx.red{color:#ff3355}
+.sfx.yellow{color:#ffaa00}
+.sfx.cyan{color:#00ddff}
+.sfx.rotate{transform:rotate(-12deg)}
+.sfx.rotate-r{transform:rotate(8deg)}
+
+/* ========== NARRATION ========== */
+.narration{
+  background:linear-gradient(90deg,#1a1a2e,transparent);
+  border-left:3px solid #ffaa00;
+  padding:10px 16px;
+  margin:12px 0;
+  font-style:italic;
+  font-size:clamp(.8rem,1.4vw,.95rem);
+  color:#ccc;
+}
+
+/* ========== BAR CHART ========== */
+.bar-chart{
+  display:flex;align-items:flex-end;gap:6px;
+  height:120px;margin:16px 0;padding:0 4px;
+}
+.bar-col{
+  display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;
+}
+.bar{
+  width:100%;max-width:50px;
+  background:linear-gradient(180deg,#00ff88,#008844);
+  border-radius:4px 4px 0 0;
+  transition:height 1s ease;
+  position:relative;
+  min-height:2px;
+}
+.bar.peak{background:linear-gradient(180deg,#ff3355,#aa0022)}
+.bar-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:#888;margin-top:4px;
+}
+.bar-value{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;color:#00ff88;margin-bottom:2px;
+}
+
+/* ========== EVIDENCE GRID ========== */
+.evidence-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;margin:16px 0;
+}
+.evidence-card{
+  background:#0f0f1e;
+  border:1px solid #2a2a44;
+  border-radius:8px;
+  padding:14px;
+}
+.evidence-card h4{
+  font-family:'Bangers',cursive;font-size:1.1rem;
+  margin-bottom:8px;
+}
+.evidence-card ul{
+  list-style:none;padding:0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;line-height:1.8;color:#aaa;
+}
+.evidence-card li::before{content:'> ';color:#ffaa00}
+
+/* ========== SCOREBOARD ========== */
+.scoreboard{
+  background:linear-gradient(135deg,#1a0a20,#0d1a25);
+  border:3px solid #ffaa00;
+  border-radius:12px;
+  padding:24px;
+  text-align:center;
+  margin:20px auto;
+  max-width:400px;
+}
+.scoreboard .score-line{
+  font-family:'Bangers',cursive;
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  line-height:1.6;
+}
+.score-heker{color:#ff3355}
+.score-honey{color:#00ff88}
+
+/* ========== MORAL BOX ========== */
+.moral{
+  background:linear-gradient(135deg,#1a1508,#0d1a15);
+  border:2px solid #ffaa00;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  margin:20px 0;
+  font-size:clamp(.9rem,1.8vw,1.15rem);
+  line-height:1.7;
+  color:#ffdd88;
+}
+.moral strong{color:#ff3355}
+
+/* ========== FOOTER ========== */
+.comic-footer{
+  text-align:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  color:#555;
+  margin-top:30px;
+  line-height:1.8;
+}
+
+/* ========== DATA APPENDIX ========== */
+.appendix{
+  background:#0d0d1a;
+  border:2px solid #2a2a44;
+  border-radius:12px;
+  padding:28px 24px;
+  margin:40px 0 40px 48px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(.6rem,1.1vw,.75rem);
+  line-height:1.8;
+  color:#aaa;
+  opacity:0;transform:translateY(60px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.appendix.visible{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.appendix{margin-left:28px;padding:18px 14px}}
+.appendix h2{
+  font-family:'Bangers',cursive;font-size:1.8rem;
+  color:#ff3355;margin-bottom:16px;
+  text-shadow:2px 2px 0 #000;
+}
+.appendix h3{
+  font-family:'Bangers',cursive;font-size:1.2rem;
+  color:#ffaa00;margin:18px 0 8px;
+}
+.appendix table{
+  width:100%;border-collapse:collapse;margin:8px 0 16px;
+  display:block;overflow-x:auto;
+}
+.appendix th,.appendix td{
+  border:1px solid #1a1a2e;padding:6px 10px;text-align:left;white-space:nowrap;
+}
+.appendix th{background:#1a1a2e;color:#ffaa00}
+.appendix td{color:#bbb}
+.appendix .tag{
+  display:inline-block;padding:1px 6px;border-radius:3px;
+  font-size:.6rem;margin:1px;
+}
+.appendix .tag.red{background:#3a0a15;color:#ff3355;border:1px solid #ff3355}
+.appendix .tag.green{background:#0a2a15;color:#00ff88;border:1px solid #00ff88}
+.appendix .tag.yellow{background:#2a1a05;color:#ffaa00;border:1px solid #ffaa00}
+
+/* ========== RECEIPT ========== */
+.receipt{
+  background:#fefef0;color:#222;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;line-height:1.8;
+  padding:16px;border-radius:2px;
+  max-width:300px;margin:12px 0;
+  border:1px dashed #999;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.receipt h5{text-align:center;font-size:.9rem;margin-bottom:6px;border-bottom:1px dashed #999;padding-bottom:4px}
+.receipt .line{display:flex;justify-content:space-between;gap:8px}
+
+/* ========== RECON MAP ========== */
+.recon-bar{
+  display:flex;align-items:center;gap:8px;margin:4px 0;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+}
+.recon-bar .path{color:#ffaa00;min-width:140px}
+.recon-bar .bar-h{
+  height:14px;background:linear-gradient(90deg,#ff3355,#ff6688);
+  border-radius:2px;transition:width 1s ease;
+}
+.recon-bar .count{color:#aaa;min-width:40px}
+
+/* ========== ANIMATIONS ========== */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.float{animation:float 3s ease-in-out infinite}
+.pulse{animation:pulse 2s ease-in-out infinite}
+.shake{animation:shake .4s ease-in-out infinite}
+
+/* ========== ATTACK HIGHLIGHT BOX ========== */
+.attack-box{
+  margin:16px 0;padding:12px 16px;
+  border:2px solid #ff3355;border-radius:8px;
+  background:#1a0a15;
+}
+.attack-box .attack-title{
+  font-family:'Bangers',cursive;color:#ff3355;font-size:1.1rem;margin-bottom:6px;
+}
+
+/* ========== INFO BOX ========== */
+.info-box{
+  margin:12px 0;padding:10px 14px;border-radius:6px;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.7;
+}
+.info-box.blue{background:#0a1520;border:1px solid #00ddff;color:#00ddff}
+.info-box.green{background:#0a1a15;border:1px solid #00ff88;color:#00ff88}
+.info-box.red{background:#1a0a15;border:1px solid #ff3355;color:#ff3355}
+
+/* ========== CAMERA BOX ========== */
+.camera-box{
+  margin:14px 0;padding:12px;background:#1a0a15;border:1px solid #ff3355;border-radius:6px;
+}
+.camera-box .cam-title{
+  font-family:'Bangers',cursive;color:#ff3355;font-size:1rem;
+}
+.camera-box .cam-body{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#aaa;margin-top:6px;line-height:1.7;
+}
+
+/* ========== ENTER OVERLAY ========== */
+#enter-overlay{
+  position:fixed;inset:0;z-index:99999;
+  background:#0a0a14;
+  background-image:
+    radial-gradient(ellipse at center,rgba(0,255,136,.08) 0%,transparent 60%),
+    radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:auto,16px 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+  transition:opacity .8s,visibility .8s;
+}
+#enter-overlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+.enter-warn{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#ff3355;
+  letter-spacing:.2em;margin-bottom:16px;
+  animation:blink 1.2s steps(2) infinite;
+}
+.enter-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(2rem,7vw,4.2rem);
+  color:#ff3355;letter-spacing:3px;line-height:1.1;
+  text-shadow:3px 3px 0 #000,0 0 30px rgba(255,51,85,.4);
+  margin-bottom:8px;
+  animation:glitch 1s infinite alternate;
+}
+.enter-sub{
+  font-family:'Comic Neue',cursive;color:#aaa;
+  font-size:clamp(.85rem,2vw,1.1rem);
+  margin-bottom:36px;
+}
+.enter-btn{
+  background:#00ff88;color:#0a0a14;
+  font-family:'Bangers',cursive;
+  font-size:clamp(1.1rem,3vw,1.6rem);
+  letter-spacing:3px;
+  border:none;border-radius:6px;
+  padding:16px 38px;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(0,255,136,.5),4px 4px 0 #000;
+  transition:transform .15s,box-shadow .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.enter-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,255,136,.8),5px 5px 0 #000}
+.enter-btn:active{transform:translateY(1px)}
+.enter-btn:focus{outline:2px solid #00ff88;outline-offset:4px}
+.enter-skip{
+  margin-top:18px;background:none;border:none;
+  font-family:'JetBrains Mono',monospace;color:#666;font-size:.75rem;
+  cursor:pointer;letter-spacing:.1em;
+  text-decoration:underline;text-underline-offset:4px;
+}
+.enter-skip:hover{color:#aaa}
+.enter-status{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#ffaa00;
+  margin-top:14px;min-height:1em;letter-spacing:.05em;
+}
+
+/* ========== MUSIC PLAYER (CYBERPUNK) ========== */
+.music-btn{
+  position:fixed;bottom:20px;right:20px;z-index:9000;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(10,10,20,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:2px solid #00ff88;
+  border-radius:6px;
+  padding:10px 16px 10px 12px;
+  color:#00ff88;
+  cursor:pointer;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 0 20px rgba(0,255,136,.25),3px 3px 0 #000;
+  transition:all .25s ease;
+  user-select:none;
+}
+.music-btn:hover{
+  background:rgba(0,255,136,.08);
+  box-shadow:0 0 30px rgba(0,255,136,.5),3px 3px 0 #000;
+  transform:translateY(-2px);
+}
+.music-btn.playing{
+  border-color:#ff3355;color:#ff3355;
+  box-shadow:0 0 25px rgba(255,51,85,.4),3px 3px 0 #000;
+  animation:musicPulse 2s ease-in-out infinite;
+}
+@keyframes musicPulse{
+  0%,100%{box-shadow:0 0 25px rgba(255,51,85,.4),3px 3px 0 #000}
+  50%{box-shadow:0 0 35px rgba(255,51,85,.7),3px 3px 0 #000}
+}
+.music-btn .m-led{
+  width:8px;height:8px;border-radius:50%;
+  background:#00ff88;box-shadow:0 0 8px #00ff88;
+  flex-shrink:0;
+}
+.music-btn.playing .m-led{
+  background:#ff3355;box-shadow:0 0 12px #ff3355;
+  animation:ledBlink .8s steps(2) infinite;
+}
+@keyframes ledBlink{50%{opacity:.3}}
+.music-btn .m-bars{
+  display:none;align-items:flex-end;gap:2px;height:14px;
+}
+.music-btn.playing .m-bars{display:flex}
+.music-btn.playing .m-icon{display:none}
+.music-btn .m-bars span{
+  width:3px;background:#ff3355;border-radius:1px;height:4px;
+  animation:barJump 1s ease-in-out infinite;
+}
+.music-btn .m-bars span:nth-child(2){animation-delay:.15s}
+.music-btn .m-bars span:nth-child(3){animation-delay:.3s}
+.music-btn .m-bars span:nth-child(4){animation-delay:.45s}
+@keyframes barJump{0%,100%{height:4px}50%{height:14px}}
+.music-btn .m-icon{
+  width:14px;height:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.music-btn .m-icon svg{width:100%;height:100%}
+@media(max-width:600px){
+  .music-btn{bottom:14px;right:14px;padding:8px 12px 8px 10px;font-size:.7rem;gap:8px}
+}
+@media(max-width:380px){
+  .music-btn .m-label{display:none}
+}
+
+/* ========== EXTRA RESPONSIVE TWEAKS ========== */
+html,body{max-width:100vw;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+.bubble,.terminal,.appendix table,pre,code{max-width:100%}
+.appendix{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.appendix table{scrollbar-color:#ffaa00 #1a1a2e}
+.appendix table::-webkit-scrollbar{height:8px}
+.appendix table::-webkit-scrollbar-track{background:#1a1a2e;border-radius:4px}
+.appendix table::-webkit-scrollbar-thumb{background:#ffaa00;border-radius:4px}
+.scene>*{max-width:100%}
+.terminal{word-break:break-word}
+
+@media(max-width:600px){
+  .comic-container{padding:16px 10px 100px}
+  .scene{gap:12px}
+  .bubble{font-size:.88rem;padding:10px 14px}
+  .terminal{font-size:.7rem;padding:10px 12px}
+  .device-grid{grid-template-columns:1fr;gap:10px}
+  .appendix{padding:14px 10px}
+  .appendix th,.appendix td{padding:5px 8px;font-size:.7rem}
+  /* hint for table scroll */
+  .appendix table::after{content:'⇄ scroll';display:block}
+}
+@media(max-width:480px){
+  .comic-container{padding:14px 8px 100px}
+  .panel{margin:32px 0 32px 36px;padding:16px 12px}
+  .panel::before{left:-26px;width:12px;height:12px}
+  .panel-title{font-size:1.4rem;letter-spacing:1px}
+  .cover-panel{padding:28px 16px}
+  .stamp{padding:4px 12px;font-size:.85rem}
+}
+@media(max-width:380px){
+  .comic-container{padding:10px 6px 110px}
+  .panel{margin-left:24px;padding:14px 10px}
+  .panel::before{left:-20px;width:10px;height:10px}
+  .bubble{font-size:.82rem;padding:9px 12px}
+  .terminal{font-size:.65rem;line-height:1.6}
+  .appendix th,.appendix td{padding:4px 6px;font-size:.65rem}
+}
+/* landscape phones — keep panels readable */
+@media(max-height:500px) and (orientation:landscape){
+  .music-btn{bottom:8px;right:8px;padding:6px 10px;font-size:.65rem}
+  .panel{margin:24px 0 24px 36px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== ENTER OVERLAY (mandatory user gesture) ==================== -->
+<div id="enter-overlay">
+  <div class="enter-warn">⚠ HONEYPOT INTELLIGENCE BRIEFING</div>
+  <h1 class="enter-title">KISAH SI HEKER SIAL</h1>
+  <p class="enter-sub">Rekonstruksi 7 hari serangan, lengkap dengan jejak digital pelaku.<br>Tap tombol di bawah untuk masuk.</p>
+  <button class="enter-btn" id="enterBtn" type="button" onclick="window.__startOST&amp;&amp;window.__startOST(event)">▶ ENTER &amp; PLAY OST</button>
+  <button class="enter-skip" id="enterSkip" type="button" onclick="window.__skipOST&amp;&amp;window.__skipOST(event)">masuk tanpa musik</button>
+  <div class="enter-status" id="enterStatus"></div>
+</div>
+
+<!-- ==================== LOADING SCREEN ==================== -->
+<div id="loading-screen">
+  <div class="loading-title">&#9888; MEMBUKA FILE RAHASIA...</div>
+  <div class="loading-sub">decrypting honeypot_report_mei2026.enc</div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<!-- ==================== COMIC CONTAINER ==================== -->
+<div class="comic-container" id="comic">
+
+<!-- ========================================================================
+     PANEL 0: COVER
+     ======================================================================== -->
+<div class="panel cover-panel visible" style="margin-left:0;border-color:#ff3355">
+  <svg viewBox="0 0 600 280" width="100%" style="max-width:600px;margin:0 auto;display:block">
+    <defs>
+      <radialGradient id="spot" cx="50%" cy="0%" r="70%">
+        <stop offset="0%" stop-color="#ffaa00" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <rect width="600" height="280" fill="#0a0a14" rx="8"/>
+    <ellipse cx="300" cy="280" rx="180" ry="200" fill="url(#spot)"/>
+    <!-- hooded silhouette in spotlight -->
+    <g transform="translate(260,60)">
+      <path d="M40,0 Q0,30 10,100 L70,100 Q80,30 40,0Z" fill="#111" stroke="#222" stroke-width="1"/>
+      <ellipse cx="40" cy="50" rx="22" ry="18" fill="#0a0a0a"/>
+      <circle cx="32" cy="48" r="3" fill="#00ff88" opacity=".9">
+        <animate attributeName="opacity" values=".9;.3;.9" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="48" cy="48" r="3" fill="#00ff88" opacity=".9">
+        <animate attributeName="opacity" values=".9;.3;.9" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="5" y="95" width="70" height="5" rx="2" fill="#333"/>
+      <rect x="15" y="70" width="50" height="28" rx="2" fill="#1a1a2e" stroke="#333" stroke-width="1"/>
+      <rect x="18" y="73" width="44" height="22" rx="1" fill="#0d1a15"/>
+      <text x="40" y="87" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">$ nmap ...</text>
+    </g>
+    <!-- honeypot jar lurking in shadows -->
+    <g transform="translate(450,140)" class="float">
+      <ellipse cx="30" cy="45" rx="28" ry="22" fill="#ffaa00" opacity=".8"/>
+      <rect x="12" y="25" width="36" height="25" rx="4" fill="#ffaa00"/>
+      <rect x="18" y="18" width="24" height="12" rx="3" fill="#cc8800"/>
+      <text x="30" y="42" text-anchor="middle" font-size="16">&#128520;</text>
+    </g>
+  </svg>
+  <div class="cover-title">KISAH SI HEKER SIAL</div>
+  <div class="cover-subtitle">Laporan Insiden Honeypot &mdash; event.kemenpar.go.id</div>
+  <div class="cover-meta">
+    Mei 2026 &nbsp;|&nbsp; Durasi: 2 Hari &nbsp;|&nbsp; IP: 103.140.36.10<br>
+    Total Evidence: 2.145 entries &nbsp;|&nbsp; 7 devices &nbsp;|&nbsp; 9+ jam
+  </div>
+  <div class="stamp">CLASSIFIED &mdash; INTERNAL USE ONLY</div>
+</div>
+
+<!-- ========================================================================
+     PANEL 1: HARI PERTAMA
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title">PANEL 1: HARI PERTAMA &mdash; 6 Mei 2026</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 320 220" width="320">
+      <rect width="320" height="220" fill="#0d0d1a" rx="6"/>
+      <!-- STP Bandung sign -->
+      <rect x="10" y="10" width="140" height="22" rx="4" fill="#1a1a2e" stroke="#2a2a44"/>
+      <text x="80" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#ffaa00">STP BANDUNG</text>
+      <!-- clock -->
+      <circle cx="285" cy="25" r="14" fill="#1a1a2e" stroke="#2a2a44"/>
+      <text x="285" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#00ff88">09:19</text>
+      <!-- hacker with hoodie (smug) -->
+      <g transform="translate(100,50)">
+        <path d="M40,10 Q5,35 15,110 L65,110 Q75,35 40,10Z" fill="#1a1a2e" stroke="#2a2a44" stroke-width="1"/>
+        <circle cx="40" cy="20" r="18" fill="#1a1a2e" stroke="#2a2a44"/>
+        <path d="M22,18 Q40,-2 58,18" fill="#1a1a2e" stroke="#2a2a44"/>
+        <!-- smug eyes -->
+        <circle cx="34" cy="22" r="3" fill="#00ff88">
+          <animate attributeName="r" values="3;2;3" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="46" cy="22" r="3" fill="#00ff88">
+          <animate attributeName="r" values="3;2;3" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <!-- smug grin -->
+        <path d="M33,32 Q40,38 47,32" fill="none" stroke="#00ff88" stroke-width="1.5"/>
+      </g>
+      <!-- two monitors -->
+      <rect x="30" y="145" width="65" height="45" rx="3" fill="#0d1a15" stroke="#00ff88" stroke-width="1"/>
+      <text x="62" y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">VM #1</text>
+      <rect x="105" y="148" width="55" height="40" rx="3" fill="#0d1a15" stroke="#00ff88" stroke-width="1"/>
+      <text x="132" y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">VM #2</text>
+      <!-- desk -->
+      <rect x="20" y="190" width="170" height="6" rx="2" fill="#333"/>
+      <rect x="60" y="196" width="60" height="14" rx="2" fill="#222" stroke="#333"/>
+    </svg>
+  </div>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Hmm... event.kemenpar.go.id, coba kita scan..."
+  </div>
+
+  <div class="terminal"><span class="highlight">&#128197;</span> 6 Mei 2026 | 09:19 ~ 13:44 WIB <span class="dim">(4 jam 25 menit)</span>
+<span class="highlight">&#128205;</span> Cimahi, Jawa Barat &mdash; Sekolah Tinggi Pariwisata Bandung
+<span class="highlight">&#128421;</span> 2 Device terdeteksi (keduanya Virtual Machine!)</div>
+
+  <div class="device-grid">
+    <div class="device-card vm">
+      <div class="device-name">&#128421; VM #1 <span class="badge red">VM DETECTED</span></div>
+      Linux x86_64 | 1920&times;1080<br>
+      GPU: llvmpipe (VIRTUAL MACHINE!)<br>
+      Firefox 128 | TZ: America/New_York <span style="color:#ff3355">(PALSU!)</span><br>
+      audioFP: 35.749972 | dnt: 1<br>
+      <strong style="color:#ffaa00">624 entries</strong>
+    </div>
+    <div class="device-card vm">
+      <div class="device-name">&#128421; VM #2 <span class="badge red">VM DETECTED</span></div>
+      Linux x86_64 | 1543&times;874<br>
+      GPU: llvmpipe (VIRTUAL MACHINE!)<br>
+      Firefox 128 | TZ: America/New_York<br>
+      audioFP: 35.749972<br>
+      <strong style="color:#ffaa00">58 entries</strong>
+    </div>
+  </div>
+
+  <div class="bubble thought honeypot">
+    <span class="speaker">Si Honeypot:</span>
+    "Pakai Virtual Machine dan timezone palsu... lucu~"
+  </div>
+
+  <div class="narration">Si Heker pakai VM Linux dengan timezone America/New_York. Tapi IP-nya tetap dari Bandung &#128517;</div>
+
+  <div style="font-family:'Bangers',cursive;color:#ffaa00;font-size:1rem;margin-top:14px">AKTIVITAS PER JAM</div>
+  <div class="bar-chart">
+    <div class="bar-col"><div class="bar-value">79</div><div class="bar" style="height:22%"></div><div class="bar-label">09</div></div>
+    <div class="bar-col"><div class="bar-value" style="color:#ff3355">346</div><div class="bar peak" style="height:100%"></div><div class="bar-label">10</div></div>
+    <div class="bar-col"><div class="bar-value">222</div><div class="bar" style="height:64%"></div><div class="bar-label">11</div></div>
+    <div class="bar-col"><div class="bar-value">30</div><div class="bar" style="height:8%"></div><div class="bar-label">12</div></div>
+    <div class="bar-col"><div class="bar-value">5</div><div class="bar" style="height:2%"></div><div class="bar-label">13</div></div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PANEL 2: HARI KEDUA — FULL ARSENAL
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title red">PANEL 2: HARI KEDUA &mdash; 7 Mei 2026, FULL ARSENAL</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 400 200" width="100%" style="max-width:400px">
+      <rect width="400" height="200" fill="#0d0d1a" rx="6"/>
+      <circle cx="360" cy="25" r="14" fill="#1a1a2e" stroke="#2a2a44"/>
+      <text x="360" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#ff3355">09:26</text>
+      <!-- hacker center, excited -->
+      <g transform="translate(165,40)">
+        <path d="M35,10 Q5,30 12,85 L58,85 Q65,30 35,10Z" fill="#1a1a2e" stroke="#ff3355" stroke-width="1"/>
+        <circle cx="35" cy="18" r="14" fill="#1a1a2e" stroke="#ff3355"/>
+        <path d="M21,16 Q35,2 49,16" fill="#1a1a2e" stroke="#ff3355"/>
+        <circle cx="30" cy="20" r="3.5" fill="#00ff88"/>
+        <circle cx="40" cy="20" r="3.5" fill="#00ff88"/>
+        <!-- excited grin -->
+        <path d="M27,28 Q35,36 43,28" fill="none" stroke="#00ff88" stroke-width="1.5"/>
+      </g>
+      <!-- 5 monitors fanned around -->
+      <rect x="15" y="100" width="50" height="35" rx="2" fill="#0d1a15" stroke="#00ff88" stroke-width="1"/>
+      <text x="40" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">D1</text>
+      <rect x="80" y="90" width="50" height="35" rx="2" fill="#0d1a15" stroke="#ffaa00" stroke-width="1"/>
+      <text x="105" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ffaa00">D2</text>
+      <rect x="175" y="85" width="50" height="35" rx="2" fill="#0d1a15" stroke="#00ddff" stroke-width="1"/>
+      <text x="200" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ddff">D3</text>
+      <rect x="270" y="90" width="50" height="35" rx="2" fill="#0d1a15" stroke="#ff3355" stroke-width="1"/>
+      <text x="295" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ff3355">D4</text>
+      <rect x="335" y="100" width="50" height="35" rx="2" fill="#0d1a15" stroke="#aa55ff" stroke-width="1"/>
+      <text x="360" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#aa55ff">D5</text>
+      <rect x="10" y="145" width="380" height="6" rx="2" fill="#333"/>
+      <text x="200" y="175" text-anchor="middle" font-family="Bangers" font-size="14" fill="#ff3355">5 DEVICE SEKALIGUS!</text>
+    </svg>
+  </div>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Hari ini serius! Siapkan semua device!"
+  </div>
+
+  <div class="terminal"><span class="highlight">&#128197;</span> 7 Mei 2026 | 09:26 ~ 14:09 WIB <span class="dim">(4 jam 43 menit!)</span>
+<span class="highlight">&#128205;</span> Masih dari STP Bandung (103.140.36.10)
+<span class="highlight">&#128421;</span> 5 Device sekaligus! | <span class="red">1.463 entries total</span></div>
+
+  <div class="device-grid">
+    <div class="device-card chrome">
+      <div class="device-name">&#128421; Device 1 &mdash; "Si Windows Besar"</div>
+      Win32 | 1536&times;864 | Intel UHD Graphics (A721)<br>
+      12 cores | 16GB RAM | Chrome 147<br>
+      TZ: Asia/Jakarta | audioFP: 124.043475<br>
+      Battery: 77% (discharging)<br>
+      Active: 09:26 ~ 10:59
+    </div>
+    <div class="device-card privacy">
+      <div class="device-name">&#128421; Device 2 &mdash; "Si Privacy Browser" <span class="badge amber">PRIVACY</span></div>
+      Win64 | 1366&times;768 | GPU: ERROR (blocked!)<br>
+      4 cores | 0 RAM detected<br>
+      <strong style="color:#ffaa00">CYBERFOX 52.9.1</strong> (privacy browser fork!)<br>
+      TZ: Asia/Jakarta | audioFP: 35.738330<br>
+      DNT: unspecified | Active: 09:42 ~ 13:19
+    </div>
+    <div class="device-card chrome">
+      <div class="device-name">&#128421; Device 3 &mdash; "Si Pekerja Keras"</div>
+      Win32 | 1366&times;768 | Intel HD 520<br>
+      4 cores | 16GB RAM | Chrome 147<br>
+      Lang: en-GB | audioFP: 124.043475<br>
+      Battery: 58% (charging)<br>
+      Active: 09:43 ~ 14:09 | <strong style="color:#ff3355">448 entries!</strong>
+    </div>
+    <div class="device-card vm">
+      <div class="device-name">&#128421; Device 4 &mdash; "Si Virtual Machine" <span class="badge red">VM DETECTED</span></div>
+      Linux x86_64 | 1920&times;1080 | llvmpipe (VM!)<br>
+      4 cores | Firefox 128<br>
+      TZ: America/New_York <span style="color:#ff3355">(PALSU!)</span><br>
+      audioFP: 35.749972 | No webcam, No battery<br>
+      Active: 10:24 ~ 10:51 | <em style="color:#aaa">Same VM dari kemarin!</em>
+    </div>
+    <div class="device-card touch">
+      <div class="device-name">&#128421; Device 5 &mdash; "Si Touchscreen" <span class="badge cyan">WEBRTC LEAKED</span></div>
+      Win32 | 1024&times;641 | Intel Iris Xe<br>
+      16 cores | 16GB RAM | Chrome 147<br>
+      Touch: 10 points (laptop layar sentuh!)<br>
+      audioFP: 124.043475<br>
+      <strong style="color:#00ddff">WebRTC Real IP: 103.140.36.37</strong><br>
+      Service Worker: REGISTERED<br>
+      Active: 10:27 ~ 10:29 <span style="color:#ff3355">(hanya 2 menit!)</span>
+    </div>
+  </div>
+
+  <div class="narration">Lima device dari satu IP kampus... ini satu orang atau satu tim? &#129300;</div>
+</div>
+
+<!-- ========================================================================
+     PANEL 3: MASUK JEBAKAN PERTAMA
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title">PANEL 3: 09:26 &mdash; MASUK JEBAKAN PERTAMA</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 360 200" width="100%" style="max-width:360px">
+      <rect width="360" height="200" fill="#0d0d1a" rx="6"/>
+      <!-- monitor with /wp-admin -->
+      <rect x="80" y="15" width="200" height="120" rx="4" fill="#0d1a15" stroke="#00ff88"/>
+      <text x="180" y="50" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#00ff88">GET /wp-admin</text>
+      <text x="180" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#555">Loading WordPress Admin...</text>
+      <!-- fingerprint scanner animation -->
+      <g transform="translate(130,80)">
+        <rect x="0" y="0" width="100" height="40" rx="4" fill="#1a1a2e" stroke="#ffaa00" stroke-dasharray="4">
+          <animate attributeName="stroke-dashoffset" values="0;80" dur="2s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="16" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#ffaa00">FINGERPRINTING...</text>
+        <text x="50" y="32" text-anchor="middle" font-size="14">&#128270;</text>
+      </g>
+      <!-- giant honey jar behind monitor -->
+      <g transform="translate(295,35)" class="float">
+        <ellipse cx="22" cy="38" rx="22" ry="18" fill="#ffaa00" opacity=".6"/>
+        <rect x="6" y="20" width="32" height="22" rx="4" fill="#ffaa00" opacity=".6"/>
+        <rect x="10" y="12" width="24" height="12" rx="3" fill="#cc8800" opacity=".6"/>
+        <text x="22" y="35" text-anchor="middle" font-size="16">&#128520;</text>
+      </g>
+      <!-- hacker hands on keyboard -->
+      <rect x="110" y="148" width="140" height="12" rx="2" fill="#222" stroke="#333"/>
+      <rect x="80" y="162" width="200" height="5" rx="2" fill="#333"/>
+    </svg>
+  </div>
+
+  <span class="sfx green rotate">KLIK!</span>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Cek WordPress dulu... biasa admin lupa update &#128527;"
+  </div>
+  <div class="bubble honeypot">
+    <span class="speaker">Si Honeypot:</span>
+    "Selamat datang! Fingerprint captured &#10024;"
+  </div>
+
+  <div class="receipt">
+    <h5>&#128424; FINGERPRINT RECEIPT</h5>
+    <div class="line"><span>Platform</span><span>Win32</span></div>
+    <div class="line"><span>GPU</span><span>Intel UHD (A721)</span></div>
+    <div class="line"><span>Cores</span><span>12</span></div>
+    <div class="line"><span>RAM</span><span>16GB</span></div>
+    <div class="line"><span>Screen</span><span>1536&times;864</span></div>
+    <div class="line"><span>Battery</span><span>77% discharging</span></div>
+    <div class="line"><span>Fonts</span><span>15+ detected</span></div>
+    <div class="line"><span>Camera</span><span>1 webcam detected</span></div>
+    <br>
+    <div style="text-align:center;color:#999;font-size:.6rem">Thank you for your data! &#128525;</div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PANEL 4: SCANNING HABIS-HABISAN
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title">PANEL 4: 09:33&ndash;09:53 &mdash; SCANNING HABIS-HABISAN</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 360 140" width="100%" style="max-width:360px">
+      <rect width="360" height="140" fill="#0d0d1a" rx="6"/>
+      <!-- spider web catching tabs -->
+      <g transform="translate(180,70)">
+        <!-- web lines -->
+        <line x1="0" y1="-55" x2="0" y2="55" stroke="#ffaa00" stroke-width=".5" opacity=".4"/>
+        <line x1="-70" y1="0" x2="70" y2="0" stroke="#ffaa00" stroke-width=".5" opacity=".4"/>
+        <line x1="-50" y1="-50" x2="50" y2="50" stroke="#ffaa00" stroke-width=".5" opacity=".4"/>
+        <line x1="50" y1="-50" x2="-50" y2="50" stroke="#ffaa00" stroke-width=".5" opacity=".4"/>
+        <!-- web rings -->
+        <circle cx="0" cy="0" r="20" fill="none" stroke="#ffaa00" stroke-width=".4" opacity=".3"/>
+        <circle cx="0" cy="0" r="40" fill="none" stroke="#ffaa00" stroke-width=".4" opacity=".3"/>
+        <circle cx="0" cy="0" r="60" fill="none" stroke="#ffaa00" stroke-width=".3" opacity=".2"/>
+        <!-- caught items -->
+        <text x="-30" y="-25" font-family="JetBrains Mono" font-size="5" fill="#ff3355">.env</text>
+        <text x="15" y="-15" font-family="JetBrains Mono" font-size="5" fill="#ff3355">wp-login</text>
+        <text x="-20" y="15" font-family="JetBrains Mono" font-size="5" fill="#ff3355">wp-admin</text>
+        <text x="10" y="30" font-family="JetBrains Mono" font-size="5" fill="#ff3355">/mice</text>
+        <!-- honeypot spider -->
+        <g transform="translate(-5,-5)">
+          <ellipse cx="5" cy="5" rx="8" ry="6" fill="#ffaa00"/>
+          <text x="5" y="9" text-anchor="middle" font-size="8">&#128520;</text>
+        </g>
+      </g>
+      <!-- tabs flying in like butterflies -->
+      <rect x="15" y="15" width="60" height="20" rx="3" fill="#1a0a15" stroke="#ff3355" transform="rotate(-8,45,25)"/>
+      <text x="45" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ff3355" transform="rotate(-8,45,29)">/blogs/.env</text>
+      <rect x="285" y="20" width="55" height="20" rx="3" fill="#1a0a15" stroke="#ff3355" transform="rotate(5,312,30)"/>
+      <text x="312" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ff3355" transform="rotate(5,312,34)">clipboard</text>
+    </svg>
+  </div>
+
+  <div class="terminal"><span class="dim">09:33</span> &mdash; Browse <span class="cyan">/mice</span> (halaman asli MICE)
+<span class="dim">09:42</span> &mdash; Device 2 (Cyberfox) muncul!
+<span class="dim">09:43</span> &mdash; Probe <span class="red">/blogs/.env</span> &times; 5 kali berturut!
+<span class="dim">09:44</span> &mdash; <span class="highlight">COPY clipboard</span>: "Sistem Informasi Kepariwisataan..."
+<span class="dim">09:44</span> &mdash; Probe <span class="red">/wp-login</span>
+<span class="dim">09:45</span> &mdash; Kembali ke <span class="red">/wp-admin</span> &times; 3</div>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Wah ada .env! Copy dulu datanya..."
+  </div>
+  <div class="bubble honeypot">
+    <span class="speaker">Si Honeypot (Clipboard Monitor):</span>
+    "Terima kasih! Sudah dikirim ke server kami~ &#128203;"
+  </div>
+
+  <!-- XSS PROBE BIG MOMENT -->
+  <div class="attack-box">
+    <div class="attack-title">&#128680; 09:53 &mdash; XSS PROBE!</div>
+    <div class="terminal" style="margin:8px 0"><span class="red">/promosi?s=&lt;i&gt;CSIRT Kemenpar&lt;/i&gt;'KEMENPAR</span></div>
+    <div class="scene" style="justify-content:center">
+      <svg viewBox="0 0 280 100" width="280">
+        <rect width="280" height="100" fill="transparent"/>
+        <!-- brick wall -->
+        <rect x="100" y="10" width="80" height="80" rx="4" fill="#332211" stroke="#554433" stroke-width="2"/>
+        <line x1="100" y1="30" x2="180" y2="30" stroke="#221100"/>
+        <line x1="100" y1="50" x2="180" y2="50" stroke="#221100"/>
+        <line x1="100" y1="70" x2="180" y2="70" stroke="#221100"/>
+        <line x1="140" y1="10" x2="140" y2="30" stroke="#221100"/>
+        <line x1="120" y1="30" x2="120" y2="50" stroke="#221100"/>
+        <line x1="160" y1="50" x2="160" y2="70" stroke="#221100"/>
+        <text x="140" y="55" text-anchor="middle" font-family="Comic Neue" font-size="10" fill="#ffaa00">Nice try &#128527;</text>
+        <!-- XSS code bouncing -->
+        <text x="45" y="45" font-family="JetBrains Mono" font-size="7" fill="#ff3355" transform="rotate(-15,45,45)">&lt;script&gt;</text>
+        <text x="220" y="55" font-family="JetBrains Mono" font-size="7" fill="#ff3355" transform="rotate(12,220,55)">&lt;script&gt;</text>
+        <defs><marker id="arrowR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#ff3355"/></marker></defs>
+        <path d="M75,42 L98,42" stroke="#ff3355" stroke-width="1.5" marker-end="url(#arrowR)"/>
+        <path d="M182,50 L210,55" stroke="#ff3355" stroke-width="1.5" marker-end="url(#arrowR)"/>
+      </svg>
+    </div>
+    <span class="sfx red rotate">MENTAL!</span>
+    <div class="bubble heker" style="margin-top:4px">
+      <span class="speaker">Si Heker:</span>
+      "Inject XSS dulu... eh?!"
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PANEL 5: JEBAKAN PHPINFO
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title" style="color:#ffaa00">PANEL 5: 10:25 &mdash; JEBAKAN PHPINFO</div>
+
+  <div class="terminal"><span class="dim">10:25</span> &mdash; Masuk <span class="red">/phpinfo.php</span> trap
+<span class="dim">10:26</span> &mdash; <span class="red">&#128680; Null byte injection</span>: /hubungi?name=i%00admin</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 340 190" width="100%" style="max-width:340px">
+      <rect width="340" height="190" fill="#0d0d1a" rx="6"/>
+      <!-- phpinfo page mock -->
+      <rect x="20" y="10" width="300" height="140" rx="4" fill="#fff" stroke="#333"/>
+      <!-- purple phpinfo header -->
+      <rect x="20" y="10" width="300" height="24" rx="4" fill="#4F5B93"/>
+      <text x="170" y="27" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff" font-weight="bold">PHP Version 8.2.14</text>
+      <!-- fake data rows -->
+      <rect x="24" y="40" width="292" height="14" fill="#e8e8f0"/>
+      <text x="30" y="50" font-family="JetBrains Mono" font-size="6" fill="#333">SERVER_NAME</text>
+      <text x="200" y="50" font-family="JetBrains Mono" font-size="6" fill="#4F5B93">api-sipar.kemenpar.go.id</text>
+      <rect x="24" y="58" width="292" height="14" fill="#f4f4f8"/>
+      <text x="30" y="68" font-family="JetBrains Mono" font-size="6" fill="#333">DB_HOST</text>
+      <text x="200" y="68" font-family="JetBrains Mono" font-size="6" fill="#cc0000">10.20.30.41</text>
+      <rect x="24" y="76" width="292" height="14" fill="#e8e8f0"/>
+      <text x="30" y="86" font-family="JetBrains Mono" font-size="6" fill="#333">DB_DATABASE</text>
+      <text x="200" y="86" font-family="JetBrains Mono" font-size="6" fill="#cc0000">sipar_production</text>
+      <rect x="24" y="94" width="292" height="14" fill="#f4f4f8"/>
+      <text x="30" y="104" font-family="JetBrains Mono" font-size="6" fill="#333">APP_KEY</text>
+      <text x="200" y="104" font-family="JetBrains Mono" font-size="6" fill="#cc0000">base64:fAk3K3yN0tR34L...</text>
+      <!-- session expired cage -->
+      <rect x="50" y="115" width="240" height="30" rx="4" fill="rgba(0,0,0,.88)" stroke="#ff3355" stroke-width="2">
+        <animate attributeName="y" values="190;115" dur=".8s" fill="freeze"/>
+      </rect>
+      <text x="170" y="134" text-anchor="middle" font-family="Bangers" font-size="11" fill="#ff3355">
+        &#128274; SESSION EXPIRED &mdash; RE-LOGIN REQUIRED
+        <animate attributeName="y" values="209;134" dur=".8s" fill="freeze"/>
+      </text>
+      <!-- FAKE watermark -->
+      <text x="280" y="95" font-family="Bangers" font-size="22" fill="#ff3355" opacity=".25" transform="rotate(-30,280,95)">FAKE!</text>
+    </svg>
+  </div>
+
+  <div class="bubble heker" style="max-width:440px">
+    <span class="speaker">Si Heker:</span>
+    "JACKPOT! Ada phpinfo production! DB host, app config... ini ceroboh banget!"
+  </div>
+  <div class="bubble thought honeypot">
+    <span class="speaker">Si Honeypot:</span>
+    "Itu semua palsu sayanggg~ &#127855;"
+  </div>
+
+  <div class="camera-box">
+    <div class="cam-title">&#128247; CAMERA ATTEMPTS</div>
+    <div class="cam-body">
+      Popup: "Biometric Verification Required"<br>
+      Camera attempt: 1... 5... 50... 100... <span style="color:#ff3355">200+ &#10060;</span><br>
+      <span style="color:#00ff88">ALL DENIED!</span> Si Heker menutupi webcam.
+    </div>
+    <div class="bubble heker" style="max-width:300px;margin-top:8px">
+      <span class="speaker">Si Heker (menutupi webcam):</span>
+      "Hampir kena! Websitenya minta akses kamera?! Mencurigakan..."
+    </div>
+  </div>
+
+  <div class="narration">Ironisnya, dia curiga soal kamera tapi tetap lanjut browsing. Honeypot sudah punya fingerprint-nya lengkap.</div>
+</div>
+
+<!-- ========================================================================
+     PANEL 6: MAKAN UMPAN CREDENTIAL
+     ======================================================================== -->
+<div class="panel" style="border-color:#ff3355;box-shadow:6px 6px 0 #000,0 0 40px rgba(255,51,85,.15)">
+  <div class="panel-title red">PANEL 6: 10:28 &mdash; MAKAN UMPAN CREDENTIAL</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 380 190" width="100%" style="max-width:380px">
+      <rect width="380" height="190" fill="#0d0d1a" rx="6"/>
+      <!-- login form on screen -->
+      <rect x="90" y="10" width="200" height="135" rx="4" fill="#1a1a2e" stroke="#ff3355" stroke-width="2"/>
+      <text x="190" y="30" text-anchor="middle" font-family="Bangers" font-size="10" fill="#ff3355">&#128274; SESSION EXPIRED</text>
+      <text x="190" y="42" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#888">Please re-enter credentials</text>
+      <!-- email field -->
+      <rect x="105" y="50" width="170" height="18" rx="3" fill="#0a0a14" stroke="#333"/>
+      <text x="112" y="62" font-family="JetBrains Mono" font-size="5.5" fill="#00ff88">karokap669@inraud.com</text>
+      <!-- password field -->
+      <rect x="105" y="74" width="170" height="18" rx="3" fill="#0a0a14" stroke="#333"/>
+      <text x="112" y="86" font-family="JetBrains Mono" font-size="5.5" fill="#00ff88">ber#651gfDhya@jhf</text>
+      <!-- OTP field empty -->
+      <rect x="105" y="98" width="170" height="18" rx="3" fill="#0a0a14" stroke="#333"/>
+      <text x="112" y="110" font-family="JetBrains Mono" font-size="5.5" fill="#555">OTP code (optional)</text>
+      <!-- submit button -->
+      <rect x="140" y="122" width="100" height="18" rx="4" fill="#ff3355"/>
+      <text x="190" y="134" text-anchor="middle" font-family="Comic Neue" font-size="8" fill="#fff" font-weight="bold">LOGIN</text>
+      <!-- fishing hook from above -->
+      <g transform="translate(310,0)" class="float">
+        <line x1="20" y1="0" x2="20" y2="70" stroke="#888" stroke-width="1.5"/>
+        <path d="M20,70 Q20,85 10,82 Q5,80 8,72" fill="none" stroke="#888" stroke-width="1.5"/>
+        <circle cx="8" cy="72" r="2.5" fill="#ff3355"/>
+      </g>
+      <!-- hacker nervous, sweating -->
+      <g transform="translate(15,55)">
+        <circle cx="28" cy="18" r="16" fill="#1a1a2e" stroke="#2a2a44"/>
+        <path d="M14,16 Q28,0 42,16" fill="#1a1a2e" stroke="#2a2a44"/>
+        <!-- nervous small eyes -->
+        <circle cx="22" cy="18" r="2.5" fill="#00ff88"/>
+        <circle cx="34" cy="18" r="2.5" fill="#00ff88"/>
+        <!-- sweat drops -->
+        <ellipse cx="46" cy="12" rx="2" ry="3" fill="#00aaff" opacity=".6">
+          <animate attributeName="cy" values="12;22;12" dur="1.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="48" cy="22" rx="1.5" ry="2.5" fill="#00aaff" opacity=".4">
+          <animate attributeName="cy" values="22;32;22" dur="1.8s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- worried mouth -->
+        <path d="M22,28 Q28,24 34,28" fill="none" stroke="#ff3355" stroke-width="1"/>
+      </g>
+      <!-- Auth Failed text -->
+      <text x="190" y="160" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#ff3355">&#10060; Authentication Failed</text>
+      <text x="190" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#555">Attempt 3 of 3</text>
+    </svg>
+  </div>
+
+  <span class="sfx red">GOTCHA!</span>
+  <span class="sfx yellow rotate">GOTCHA!</span>
+  <span class="sfx red rotate-r">GOTCHA!</span>
+
+  <div class="terminal"><span class="dim">10:28:01</span> &mdash; <span class="red">&#128273; Attempt 1</span>: karokap669@inraud.com / ber#651gfDhya@jhf
+<span class="dim">10:28:17</span> &mdash; <span class="red">&#128273; Attempt 2</span>: (same credentials)
+<span class="dim">10:28:25</span> &mdash; <span class="red">&#128273; Attempt 3</span>: (same credentials, desperate)</div>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Pakai email disposable biar aman... coba login..."
+  </div>
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Gagal? Coba lagi!"
+  </div>
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Sekali lagi!! Pasti server-nya lag..."
+  </div>
+
+  <div class="bubble honeypot">
+    <span class="speaker">Si Honeypot (mencatat dengan rapi):</span>
+    "3x percobaan, semua terekam &#128221;"
+  </div>
+
+  <div class="receipt">
+    <h5>&#128273; CREDENTIAL CAPTURED</h5>
+    <div class="line"><span>Email</span><span style="color:#ff3355">karokap669@inraud.com</span></div>
+    <div class="line"><span>Domain</span><span style="color:#ffaa00">inraud.com (disposable!)</span></div>
+    <div class="line"><span>Password</span><span style="color:#ff3355">ber#651gfDhya@jhf</span></div>
+    <div class="line"><span>OTP</span><span style="color:#888">(tidak diisi)</span></div>
+    <div class="line"><span>Attempts</span><span>3x dalam 24 detik</span></div>
+  </div>
+
+  <div class="info-box blue">
+    &#127760; <strong>Sementara itu, Device 5 membocorkan WebRTC:</strong><br>
+    Real IP <strong>103.140.36.37</strong> (tidak pakai VPN!)
+  </div>
+</div>
+
+<!-- ========================================================================
+     PANEL 7: MASIH BELUM MENYERAH
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title">PANEL 7: 10:50 &mdash; MASIH BELUM MENYERAH</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 380 170" width="100%" style="max-width:380px">
+      <rect width="380" height="170" fill="#0d0d1a" rx="6"/>
+      <!-- tired hacker center -->
+      <g transform="translate(155,10)">
+        <circle cx="35" cy="20" r="16" fill="#1a1a2e" stroke="#2a2a44"/>
+        <path d="M19,18 Q35,2 51,18" fill="#1a1a2e" stroke="#2a2a44"/>
+        <!-- tired half-closed eyes -->
+        <line x1="27" y1="20" x2="33" y2="20" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+        <line x1="37" y1="20" x2="43" y2="20" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+        <!-- flat mouth -->
+        <line x1="29" y1="28" x2="41" y2="28" stroke="#888" stroke-width="1"/>
+        <!-- body -->
+        <path d="M35,36 Q10,50 18,80 L52,80 Q60,50 35,36Z" fill="#1a1a2e" stroke="#2a2a44"/>
+      </g>
+      <!-- 4 trap doors -->
+      <g transform="translate(15,80)">
+        <rect width="75" height="55" rx="4" fill="#332211" stroke="#554433" stroke-width="1.5"/>
+        <text x="37" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#ffaa00">/manager</text>
+        <text x="37" y="38" text-anchor="middle" font-size="16">&#128682;</text>
+        <text x="37" y="52" text-anchor="middle" font-family="Bangers" font-size="9" fill="#ff3355">NOPE</text>
+      </g>
+      <g transform="translate(100,80)">
+        <rect width="75" height="55" rx="4" fill="#332211" stroke="#554433" stroke-width="1.5"/>
+        <text x="37" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#ffaa00">/info.php</text>
+        <text x="37" y="38" text-anchor="middle" font-size="16">&#128682;</text>
+        <text x="37" y="52" text-anchor="middle" font-family="Bangers" font-size="9" fill="#ff3355">NOPE</text>
+      </g>
+      <g transform="translate(190,80)">
+        <rect width="75" height="55" rx="4" fill="#332211" stroke="#554433" stroke-width="1.5"/>
+        <text x="37" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#ffaa00">/hyper</text>
+        <text x="37" y="38" text-anchor="middle" font-size="16">&#128682;</text>
+        <text x="37" y="52" text-anchor="middle" font-family="Bangers" font-size="9" fill="#ff3355">NOPE</text>
+      </g>
+      <g transform="translate(280,80)">
+        <rect width="75" height="55" rx="4" fill="#332211" stroke="#554433" stroke-width="1.5"/>
+        <text x="37" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#ffaa00">/cpanel</text>
+        <text x="37" y="38" text-anchor="middle" font-size="16">&#128682;</text>
+        <text x="37" y="52" text-anchor="middle" font-family="Bangers" font-size="9" fill="#ff3355">NOPE</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="terminal"><span class="dim">10:50</span> &mdash; Probe <span class="red">/manager</span> &#8594; Trap! Camera denied &#8594; Leave (2 min)
+<span class="dim">10:50</span> &mdash; Probe <span class="red">/info.php</span>
+<span class="dim">10:50</span> &mdash; Probe <span class="red">/hyper</span>, <span class="red">/en/hyper</span>
+<span class="dim">10:51</span> &mdash; Probe <span class="red">/cpanel</span> &#8594; Trap! Camera denied &#8594; Leave immediately</div>
+
+  <div class="bubble heker">
+    <span class="speaker">Si Heker:</span>
+    "Tomcat manager? cPanel? Pasti ada yang terbuka..."
+  </div>
+
+  <span class="sfx yellow">NANI?!</span>
+
+  <div class="narration">Semua pintu dikunci rapat. Setiap pintu yang dibuka hanyalah jebakan baru yang menambah koleksi fingerprint kami.</div>
+</div>
+
+<!-- ========================================================================
+     PANEL 8: ZOMBI HEARTBEAT
+     ======================================================================== -->
+<div class="panel">
+  <div class="panel-title cyan">PANEL 8: 11:00&ndash;14:09 &mdash; SI ZOMBI HEARTBEAT</div>
+
+  <div class="scene">
+    <svg viewBox="0 0 380 210" width="100%" style="max-width:380px">
+      <rect width="380" height="210" fill="#0d0d1a" rx="6"/>
+      <!-- sleeping hacker slumped on desk -->
+      <g transform="translate(20,55)">
+        <circle cx="35" cy="18" r="18" fill="#1a1a2e" stroke="#2a2a44"/>
+        <path d="M17,16 Q35,0 53,16" fill="#1a1a2e" stroke="#2a2a44"/>
+        <!-- closed eyes -->
+        <line x1="27" y1="20" x2="33" y2="20" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+        <line x1="37" y1="20" x2="43" y2="20" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+        <!-- sleeping mouth O -->
+        <ellipse cx="35" cy="28" rx="4" ry="3" fill="#222" stroke="#555"/>
+        <!-- body slumped forward -->
+        <path d="M35,36 Q5,55 18,95 L52,95 Q65,55 35,36Z" fill="#1a1a2e" stroke="#2a2a44"/>
+        <!-- Zzz floating up -->
+        <text x="62" y="5" font-family="Bangers" font-size="16" fill="#00aaff" opacity=".6">
+          Z<animate attributeName="opacity" values=".3;.8;.3" dur="2s" repeatCount="indefinite"/>
+        </text>
+        <text x="78" y="-10" font-family="Bangers" font-size="11" fill="#00aaff" opacity=".4">
+          z<animate attributeName="opacity" values=".2;.6;.2" dur="2.5s" repeatCount="indefinite"/>
+        </text>
+        <text x="90" y="-20" font-family="Bangers" font-size="8" fill="#00aaff" opacity=".3">
+          z<animate attributeName="opacity" values=".1;.5;.1" dur="3s" repeatCount="indefinite"/>
+        </text>
+      </g>
+      <!-- glowing tabs still open -->
+      <g transform="translate(150,20)">
+        <rect x="0" y="0" width="90" height="60" rx="3" fill="#0d1a15" stroke="#00ff88" stroke-width="1.5">
+          <animate attributeName="stroke-opacity" values="1;.3;1" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <text x="45" y="16" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#00ff88">phpinfo.php</text>
+        <text x="45" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#555">heartbeat 15s...</text>
+        <text x="45" y="46" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#00ff88">
+          #964
+          <animate attributeName="fill" values="#00ff88;#333;#00ff88" dur="1s" repeatCount="indefinite"/>
+        </text>
+      </g>
+      <g transform="translate(260,30)">
+        <rect x="0" y="0" width="80" height="50" rx="3" fill="#0d1a15" stroke="#ffaa00" stroke-width="1.5">
+          <animate attributeName="stroke-opacity" values="1;.3;1" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="40" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#ffaa00">/blogs/.env</text>
+        <text x="40" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#555">still active</text>
+      </g>
+      <!-- honeypot with stopwatch, always watching -->
+      <g transform="translate(280,110)" class="float">
+        <ellipse cx="28" cy="35" rx="26" ry="20" fill="#ffaa00" opacity=".85"/>
+        <rect x="8" y="16" width="40" height="24" rx="5" fill="#ffaa00"/>
+        <rect x="14" y="8" width="28" height="14" rx="4" fill="#cc8800"/>
+        <text x="28" y="33" text-anchor="middle" font-size="16">&#128520;</text>
+        <!-- stopwatch -->
+        <circle cx="62" cy="18" r="12" fill="#1a1a2e" stroke="#ffaa00" stroke-width="1.5"/>
+        <text x="62" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#ffaa00">4:43</text>
+      </g>
+      <!-- service worker robot -->
+      <g transform="translate(140,120)">
+        <rect x="0" y="0" width="100" height="60" rx="5" fill="#0a1520" stroke="#00ddff" stroke-dasharray="4">
+          <animate attributeName="stroke-dashoffset" values="0;16" dur="2s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="18" text-anchor="middle" font-family="Bangers" font-size="8" fill="#00ddff">Service Worker</text>
+        <text x="50" y="38" text-anchor="middle" font-size="18">&#129302;</text>
+        <text x="50" y="54" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#00ddff">76 intercepts</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="terminal"><span class="dim">11:00</span> &mdash; <span class="highlight">355 entries</span> (tab masih terbuka, heartbeat setiap 15 detik)
+<span class="dim">11:33</span> &mdash; <span class="red">&#128680; Null byte injection lagi</span>: /hubungi?name=i%00admin
+<span class="dim">12:00</span> &mdash; <span class="highlight">298 entries</span> (masih terbuka...)
+<span class="dim">13:00</span> &mdash; <span class="highlight">145 entries</span> (mulai berkurang)
+<span class="dim">13:03</span> &mdash; <span class="red">&#128680; Null byte injection ke-3 kalinya!</span>
+<span class="dim">13:19</span> &mdash; Tab .env akhirnya ditutup (unload event)
+<span class="dim">14:09</span> &mdash; Heartbeat phpinfo terakhir</div>
+
+  <div class="bubble honeypot">
+    <span class="speaker">Si Honeypot (sabar menunggu):</span>
+    "Heartbeat #963... #964... #965... dia pergi tapi tab masih terbuka!"
+  </div>
+
+  <div class="info-box blue">
+    <strong>&#129302; SERVICE WORKER REPORT</strong><br>
+    SW masih jalan meskipun dia pergi! Merekam semua...<br>
+    &bull; 28 navigasi halaman<br>
+    &bull; 30 API calls (events, berita, hotels, venues, settings)<br>
+    &bull; XSS probe, null byte injections &mdash; semua tercatat!
+  </div>
+
+  <div class="narration">Total 4 jam 43 menit nonstop! Tab terbuka = data terus mengalir ke server kami.</div>
+  <span class="sfx cyan">WUZZZ!</span>
+</div>
+
+<!-- ========================================================================
+     PANEL 9: EVIDENCE ROOM
+     ======================================================================== -->
+<div class="panel" style="border-color:#ffaa00">
+  <div class="panel-title" style="color:#ffaa00">PANEL 9: EVIDENCE ROOM &mdash; APA YANG KITA DAPAT</div>
+
+  <div class="scene" style="justify-content:center">
+    <svg viewBox="0 0 400 120" width="100%" style="max-width:400px">
+      <rect width="400" height="120" fill="#0d0d1a" rx="6"/>
+      <!-- SOC team, 3 figures celebrating -->
+      <g transform="translate(40,8)">
+        <circle cx="30" cy="18" r="14" fill="#0a1520" stroke="#00aaff" stroke-width="1.5"/>
+        <circle cx="25" cy="16" r="2.5" fill="#00aaff"/><circle cx="35" cy="16" r="2.5" fill="#00aaff"/>
+        <path d="M24,23 Q30,29 36,23" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+        <rect x="16" y="33" width="28" height="32" rx="5" fill="#0a1520" stroke="#00aaff"/>
+        <text x="52" y="50" font-size="16">&#127871;</text>
+      </g>
+      <g transform="translate(140,12)">
+        <circle cx="30" cy="18" r="14" fill="#0a1520" stroke="#00aaff" stroke-width="1.5"/>
+        <circle cx="25" cy="16" r="2.5" fill="#00aaff"/><circle cx="35" cy="16" r="2.5" fill="#00aaff"/>
+        <path d="M24,23 Q30,29 36,23" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+        <rect x="16" y="33" width="28" height="32" rx="5" fill="#0a1520" stroke="#00aaff"/>
+        <text x="52" y="50" font-size="16">&#9749;</text>
+      </g>
+      <g transform="translate(240,8)">
+        <circle cx="30" cy="18" r="14" fill="#0a1520" stroke="#00aaff" stroke-width="1.5"/>
+        <circle cx="25" cy="16" r="2.5" fill="#00aaff"/><circle cx="35" cy="16" r="2.5" fill="#00aaff"/>
+        <path d="M24,23 Q30,29 36,23" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+        <rect x="16" y="33" width="28" height="32" rx="5" fill="#0a1520" stroke="#00aaff"/>
+        <text x="52" y="50" font-size="16">&#128203;</text>
+      </g>
+      <!-- monitoring wall -->
+      <rect x="10" y="78" width="380" height="30" rx="4" fill="#1a1a2e" stroke="#2a2a44"/>
+      <rect x="16" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <rect x="76" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <rect x="136" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <rect x="196" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <rect x="256" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <rect x="316" y="83" width="55" height="20" rx="2" fill="#0d1a15"/>
+      <text x="43" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">logs</text>
+      <text x="103" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ff3355">alerts</text>
+      <text x="163" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ffaa00">fp</text>
+      <text x="223" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ddff">creds</text>
+      <text x="283" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#00ff88">sw</text>
+      <text x="343" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="5" fill="#ffaa00">cam</text>
+    </svg>
+  </div>
+
+  <div class="bubble soc">
+    <span class="speaker">Tim SOC:</span>
+    "Kita cuma duduk dan nonton. Semua data masuk otomatis &#127871;"
+  </div>
+
+  <div class="evidence-grid">
+    <div class="evidence-card">
+      <h4 style="color:#ffaa00">&#128202; STATISTIK TOTAL (2 HARI)</h4>
+      <ul>
+        <li>6 Mei: 682 entries, 2 VM devices, 4.5 jam</li>
+        <li>7 Mei: 1.463 entries, 5 devices, 4.7 jam</li>
+        <li style="color:#ff3355"><strong>TOTAL: 2.145 entries, 7 devices, 9+ jam</strong></li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4 style="color:#00ddff">&#128270; FINGERPRINTS</h4>
+      <ul>
+        <li>3&times; audioFP 124.043475 (Chrome Windows)</li>
+        <li>2&times; audioFP 35.749972 (Firefox VM)</li>
+        <li>1&times; audioFP 35.738330 (Cyberfox)</li>
+        <li>Canvas FP: 6 unique values</li>
+        <li>Font sets: Windows full vs Linux minimal</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4 style="color:#ff3355">&#128680; SERANGAN</h4>
+      <ul>
+        <li>XSS Probe: 1&times; (di /promosi)</li>
+        <li>Null Byte Injection: 3&times; (di /hubungi)</li>
+        <li>Credential Attempt: 3&times; (dalam 24 detik)</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4 style="color:#00ff88">&#128273; DATA CAPTURED</h4>
+      <ul>
+        <li>Email: karokap669@inraud.com</li>
+        <li>Password: ber#651gfDhya@jhf</li>
+        <li>Clipboard: "Sistem Informasi..."</li>
+        <li>WebRTC IP: 103.140.36.37</li>
+        <li>Camera: 200+ attempts (all denied)</li>
+        <li>Service Worker: 76 intercepts</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="font-family:'Bangers',cursive;color:#ffaa00;font-size:1.1rem;margin-top:16px">&#128506; RECON MAP (Attack Paths)</div>
+  <div style="margin:10px 0">
+    <div class="recon-bar"><span class="path">/blogs/.env</span><div class="bar-h" style="width:100%;max-width:300px"></div><span class="count">963&times;</span></div>
+    <div class="recon-bar"><span class="path">/phpinfo.php</span><div class="bar-h" style="width:34%;max-width:300px"></div><span class="count">332&times;</span></div>
+    <div class="recon-bar"><span class="path">/wp-admin</span><div class="bar-h" style="width:7.8%;max-width:300px"></div><span class="count">75&times;</span></div>
+    <div class="recon-bar"><span class="path">/manager</span><div class="bar-h" style="width:1%;max-width:300px;min-width:6px"></div><span class="count">5&times;</span></div>
+    <div class="recon-bar"><span class="path">/cpanel</span><div class="bar-h" style="width:.8%;max-width:300px;min-width:5px"></div><span class="count">4&times;</span></div>
+    <div class="recon-bar"><span class="path">/server-status</span><div class="bar-h" style="width:.5%;max-width:300px;min-width:4px"></div><span class="count">3&times;</span></div>
+    <div class="recon-bar"><span class="path">/wp-login</span><div class="bar-h" style="width:.2%;max-width:300px;min-width:3px"></div><span class="count">1&times;</span></div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PANEL 10: EPILOG — SKOR AKHIR
+     ======================================================================== -->
+<div class="panel" style="border-color:#00ff88;box-shadow:6px 6px 0 #000,0 0 40px rgba(0,255,136,.1)">
+  <div class="panel-title green">PANEL 10: EPILOG &mdash; SKOR AKHIR</div>
+
+  <div class="scene" style="justify-content:center">
+    <svg viewBox="0 0 420 160" width="100%" style="max-width:420px">
+      <rect width="420" height="160" fill="#0d0d1a" rx="6"/>
+      <!-- celebrating SOC, arms raised -->
+      <g transform="translate(20,10)">
+        <circle cx="32" cy="22" r="16" fill="#0a1520" stroke="#00aaff" stroke-width="2"/>
+        <circle cx="26" cy="20" r="2.5" fill="#00aaff"/><circle cx="38" cy="20" r="2.5" fill="#00aaff"/>
+        <path d="M24,27 Q32,35 40,27" fill="none" stroke="#00aaff" stroke-width="2"/>
+        <rect x="18" y="40" width="28" height="38" rx="5" fill="#0a1520" stroke="#00aaff"/>
+        <!-- raised arm -->
+        <line x1="46" y1="45" x2="62" y2="22" stroke="#00aaff" stroke-width="2.5"/>
+        <text x="60" y="18" font-size="18">&#127871;</text>
+      </g>
+      <g transform="translate(110,15)">
+        <circle cx="32" cy="22" r="16" fill="#0a1520" stroke="#00aaff" stroke-width="2"/>
+        <circle cx="26" cy="20" r="2.5" fill="#00aaff"/><circle cx="38" cy="20" r="2.5" fill="#00aaff"/>
+        <path d="M24,27 Q32,35 40,27" fill="none" stroke="#00aaff" stroke-width="2"/>
+        <rect x="18" y="40" width="28" height="38" rx="5" fill="#0a1520" stroke="#00aaff"/>
+        <text x="54" y="58" font-size="18">&#9749;</text>
+      </g>
+      <!-- wall of 6 monitors -->
+      <rect x="200" y="5" width="210" height="105" rx="5" fill="#1a1a2e" stroke="#2a2a44"/>
+      <rect x="206" y="10" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <rect x="272" y="10" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <rect x="338" y="10" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <rect x="206" y="56" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <rect x="272" y="56" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <rect x="338" y="56" width="60" height="40" rx="2" fill="#0d1a15"/>
+      <text x="236" y="35" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#00ff88">2,145</text>
+      <text x="302" y="35" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#ff3355">ALERT</text>
+      <text x="368" y="35" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#ffaa00">CRED</text>
+      <text x="236" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#00ddff">FP</text>
+      <text x="302" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#00ff88">SW</text>
+      <text x="368" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#ffaa00">CAM</text>
+      <!-- defeated tiny hacker in corner -->
+      <g transform="translate(355,118)">
+        <circle cx="15" cy="12" r="9" fill="#1a1a2e" stroke="#333"/>
+        <circle cx="12" cy="11" r="1.5" fill="#00ff88" opacity=".25"/>
+        <circle cx="18" cy="11" r="1.5" fill="#00ff88" opacity=".25"/>
+        <path d="M11,16 Q15,13 19,16" fill="none" stroke="#555" stroke-width="1"/>
+        <text x="15" y="2" text-anchor="middle" font-family="Bangers" font-size="7" fill="#ff3355">Game Over</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-line score-heker">HEKER: 0</div>
+    <div style="font-family:'Bangers',cursive;font-size:1.4rem;color:#ffaa00">VS</div>
+    <div class="score-line score-honey">HONEYPOT: 2.145</div>
+  </div>
+
+  <div class="bubble soc">
+    <span class="speaker">Tim SOC:</span>
+    "Data lengkap, tinggal bikin laporan~ &#128202;"
+  </div>
+
+  <div class="moral">
+    <strong>MORAL:</strong> Jangan iseng ke website pemerintah.<br>
+    Kamu pikir sedang hacking, padahal kami sedang menonton &#127871;
+  </div>
+
+  <div class="comic-footer">
+    Generated by Honeypot Intelligence System<br>
+    EventByIndonesia Security Operations &mdash; Mei 2026<br>
+    CLASSIFICATION: INTERNAL USE ONLY
+  </div>
+</div>
+
+<!-- ========================================================================
+     DATA APPENDIX
+     ======================================================================== -->
+<div class="appendix">
+  <h2>&#128218; DATA APPENDIX &mdash; Full Technical Details</h2>
+
+  <h3>Attacker Profile</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>IP Address</td><td>103.140.36.10</td></tr>
+    <tr><td>WebRTC Leaked IP</td><td>103.140.36.37 (Device 5, Day 2)</td></tr>
+    <tr><td>Location</td><td>Cimahi, Jawa Barat</td></tr>
+    <tr><td>Organization</td><td>Sekolah Tinggi Pariwisata (STP) Bandung</td></tr>
+    <tr><td>Activity Period</td><td>6&ndash;7 Mei 2026</td></tr>
+    <tr><td>Total Duration</td><td>~9 jam 8 menit (4h25m + 4h43m)</td></tr>
+    <tr><td>Total Entries</td><td>2.145 (682 + 1.463)</td></tr>
+    <tr><td>Total Devices</td><td>7 unique (2 VM Day 1 + 5 mixed Day 2)</td></tr>
+  </table>
+
+  <h3>Day 1 &mdash; 6 Mei 2026 (09:19 ~ 13:44 WIB)</h3>
+  <table>
+    <tr><th>Device</th><th>OS</th><th>Browser</th><th>GPU</th><th>Resolution</th><th>AudioFP</th><th>TZ</th><th>Entries</th></tr>
+    <tr>
+      <td>VM #1 <span class="tag red">VM</span></td>
+      <td>Linux x86_64</td><td>Firefox 128</td><td>llvmpipe</td><td>1920&times;1080</td>
+      <td>35.749972</td><td>America/New_York <span class="tag red">FAKE</span></td><td>624</td>
+    </tr>
+    <tr>
+      <td>VM #2 <span class="tag red">VM</span></td>
+      <td>Linux x86_64</td><td>Firefox 128</td><td>llvmpipe</td><td>1543&times;874</td>
+      <td>35.749972</td><td>America/New_York <span class="tag red">FAKE</span></td><td>58</td>
+    </tr>
+  </table>
+
+  <h3>Day 1 &mdash; Hourly Breakdown</h3>
+  <table>
+    <tr><th>Hour (WIB)</th><th>Entries</th><th>Note</th></tr>
+    <tr><td>09:00</td><td>79</td><td>Initial reconnaissance</td></tr>
+    <tr><td>10:00</td><td>346</td><td><span class="tag red">PEAK HOUR</span></td></tr>
+    <tr><td>11:00</td><td>222</td><td>Continued scanning</td></tr>
+    <tr><td>12:00</td><td>30</td><td>Slowing down</td></tr>
+    <tr><td>13:00</td><td>5</td><td>Leaving</td></tr>
+  </table>
+
+  <h3>Day 2 &mdash; 7 Mei 2026 (09:26 ~ 14:09 WIB) &mdash; 5 Devices</h3>
+  <table>
+    <tr><th>#</th><th>Nickname</th><th>OS</th><th>Browser</th><th>GPU</th><th>Res</th><th>Cores/RAM</th><th>AudioFP</th><th>Battery</th><th>Active</th><th>Entries</th><th>Flags</th></tr>
+    <tr>
+      <td>1</td><td>Si Windows Besar</td><td>Win32</td><td>Chrome 147</td><td>Intel UHD (A721)</td><td>1536&times;864</td>
+      <td>12C/16GB</td><td>124.043475</td><td>77% dis</td><td>09:26&ndash;10:59</td><td>&ndash;</td><td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>2</td><td>Si Privacy Browser</td><td>Win64</td><td>Cyberfox 52.9.1</td><td>ERROR</td><td>1366&times;768</td>
+      <td>4C/0</td><td>35.738330</td><td>&ndash;</td><td>09:42&ndash;13:19</td><td>&ndash;</td>
+      <td><span class="tag yellow">PRIVACY</span></td>
+    </tr>
+    <tr>
+      <td>3</td><td>Si Pekerja Keras</td><td>Win32</td><td>Chrome 147</td><td>Intel HD 520</td><td>1366&times;768</td>
+      <td>4C/16GB</td><td>124.043475</td><td>58% chg</td><td>09:43&ndash;14:09</td><td>448</td>
+      <td><span class="tag red">MOST ENTRIES</span></td>
+    </tr>
+    <tr>
+      <td>4</td><td>Si Virtual Machine</td><td>Linux x86_64</td><td>Firefox 128</td><td>llvmpipe</td><td>1920&times;1080</td>
+      <td>4C/&ndash;</td><td>35.749972</td><td>&ndash;</td><td>10:24&ndash;10:51</td><td>&ndash;</td>
+      <td><span class="tag red">VM</span> <span class="tag red">FAKE TZ</span></td>
+    </tr>
+    <tr>
+      <td>5</td><td>Si Touchscreen</td><td>Win32</td><td>Chrome 147</td><td>Intel Iris Xe</td><td>1024&times;641</td>
+      <td>16C/16GB</td><td>124.043475</td><td>&ndash;</td><td>10:27&ndash;10:29</td><td>&ndash;</td>
+      <td><span class="tag yellow">WEBRTC LEAK</span> <span class="tag green">SW</span></td>
+    </tr>
+  </table>
+
+  <h3>Full Attack Timeline (Day 2)</h3>
+  <table>
+    <tr><th>Time (WIB)</th><th>Event</th><th>Type</th></tr>
+    <tr><td>09:26</td><td>/wp-admin (first trap hit)</td><td><span class="tag yellow">RECON</span></td></tr>
+    <tr><td>09:33</td><td>/mice (legitimate page browse)</td><td><span class="tag green">BROWSE</span></td></tr>
+    <tr><td>09:42</td><td>Device 2 (Cyberfox) appears</td><td><span class="tag yellow">NEW DEVICE</span></td></tr>
+    <tr><td>09:43</td><td>/blogs/.env &times;5 (env file probe)</td><td><span class="tag red">PROBE</span></td></tr>
+    <tr><td>09:44</td><td>Clipboard copy: &ldquo;Sistem Informasi Kepariwisataan...&rdquo;</td><td><span class="tag red">EXFIL</span></td></tr>
+    <tr><td>09:44</td><td>/wp-login</td><td><span class="tag yellow">RECON</span></td></tr>
+    <tr><td>09:45</td><td>/wp-admin &times;3</td><td><span class="tag yellow">RECON</span></td></tr>
+    <tr><td>09:53</td><td>/promosi?s=&lt;i&gt;CSIRT Kemenpar&lt;/i&gt;'KEMENPAR</td><td><span class="tag red">XSS</span></td></tr>
+    <tr><td>10:25</td><td>/phpinfo.php trap entered</td><td><span class="tag red">TRAP HIT</span></td></tr>
+    <tr><td>10:26</td><td>/hubungi?name=i%00admin (null byte #1)</td><td><span class="tag red">INJECTION</span></td></tr>
+    <tr><td>10:27</td><td>Device 5 appears (touchscreen, WebRTC leak)</td><td><span class="tag yellow">NEW DEVICE</span></td></tr>
+    <tr><td>10:28</td><td>Credential attempt &times;3 (karokap669@inraud.com)</td><td><span class="tag red">CREDENTIAL</span></td></tr>
+    <tr><td>10:50</td><td>/manager, /info.php, /hyper probes</td><td><span class="tag yellow">RECON</span></td></tr>
+    <tr><td>10:51</td><td>/cpanel probe</td><td><span class="tag yellow">RECON</span></td></tr>
+    <tr><td>11:33</td><td>/hubungi?name=i%00admin (null byte #2)</td><td><span class="tag red">INJECTION</span></td></tr>
+    <tr><td>13:03</td><td>/hubungi?name=i%00admin (null byte #3)</td><td><span class="tag red">INJECTION</span></td></tr>
+    <tr><td>13:19</td><td>.env tab closed (unload event)</td><td><span class="tag green">LEAVE</span></td></tr>
+    <tr><td>14:09</td><td>Last phpinfo heartbeat</td><td><span class="tag green">END</span></td></tr>
+  </table>
+
+  <h3>Captured Credentials</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Analysis</th></tr>
+    <tr><td>Email</td><td>karokap669@inraud.com</td><td>Disposable email service (inraud.com)</td></tr>
+    <tr><td>Password</td><td>ber#651gfDhya@jhf</td><td>Complex, likely auto-generated</td></tr>
+    <tr><td>OTP</td><td>(empty)</td><td>Not provided</td></tr>
+    <tr><td>Attempts</td><td>3 (10:28:01, 10:28:17, 10:28:25)</td><td>24-second window, all same credentials</td></tr>
+  </table>
+
+  <h3>Service Worker Intercepts (Device 5)</h3>
+  <table>
+    <tr><th>Category</th><th>Count</th><th>Details</th></tr>
+    <tr><td>Page Navigations</td><td>28</td><td>Various public pages</td></tr>
+    <tr><td>API Calls</td><td>30</td><td>events, berita, hotels, venues, settings</td></tr>
+    <tr><td>Attack Payloads</td><td>4</td><td>1&times; XSS probe, 3&times; null byte injection</td></tr>
+    <tr><td><strong>Total Intercepts</strong></td><td><strong>76</strong></td><td>All logged with timestamps</td></tr>
+  </table>
+
+  <h3>Camera Attempt Summary</h3>
+  <table>
+    <tr><th>Trap Page</th><th>Attempts</th><th>Result</th></tr>
+    <tr><td>/phpinfo.php</td><td>200+</td><td>ALL DENIED</td></tr>
+    <tr><td>/wp-admin</td><td>50+</td><td>ALL DENIED</td></tr>
+    <tr><td>/manager</td><td>10+</td><td>ALL DENIED</td></tr>
+    <tr><td>/cpanel</td><td>5+</td><td>ALL DENIED</td></tr>
+  </table>
+
+  <h3>Honeypot Trap Pages Hit</h3>
+  <table>
+    <tr><th>Path</th><th>Hits</th><th>Data Collected</th></tr>
+    <tr><td>/blogs/.env</td><td>963</td><td>Heartbeat fingerprints (15s interval)</td></tr>
+    <tr><td>/phpinfo.php</td><td>332</td><td>Fake PHP config bait + camera + credential form</td></tr>
+    <tr><td>/wp-admin</td><td>75</td><td>Fingerprint + camera attempt</td></tr>
+    <tr><td>/manager</td><td>5</td><td>Fingerprint + camera attempt</td></tr>
+    <tr><td>/cpanel</td><td>4</td><td>Fingerprint + camera attempt</td></tr>
+    <tr><td>/server-status</td><td>3</td><td>Fingerprint</td></tr>
+    <tr><td>/wp-login</td><td>1</td><td>Fingerprint</td></tr>
+  </table>
+
+  <h3>Audio Fingerprint Correlation</h3>
+  <table>
+    <tr><th>AudioFP Value</th><th>Devices</th><th>Platform</th></tr>
+    <tr><td>124.043475</td><td>Device 1, 3, 5 (Day 2)</td><td>Chrome on Windows (real hardware)</td></tr>
+    <tr><td>35.749972</td><td>VM #1, VM #2 (Day 1), Device 4 (Day 2)</td><td>Firefox on Linux VM (llvmpipe)</td></tr>
+    <tr><td>35.738330</td><td>Device 2 (Day 2)</td><td>Cyberfox privacy browser</td></tr>
+  </table>
+
+  <div style="margin-top:24px;padding:14px;border:1px dashed #333;border-radius:6px;text-align:center;color:#555;font-size:.7rem">
+    End of Appendix &mdash; Honeypot Intelligence System v2.0<br>
+    EventByIndonesia Security Operations &mdash; Mei 2026<br>
+    CLASSIFICATION: INTERNAL USE ONLY
+  </div>
+</div>
+
+</div><!-- end comic-container -->
+
+<!-- ==================== MUSIC PLAYER ==================== -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="./audio/cyberpunk-ost.mp3" type="audio/mpeg">
+  <source src="./audio/cyberpunk-alt.mp3" type="audio/mpeg">
+  <source src="https://archive.org/download/jamendo-593973/01-2233691-AlexZavesa-Dark%20Cyberpunk%20Electro%20_Short%20Version_.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" class="music-btn" aria-label="Toggle background music" title="Putar/Hentikan musik">
+  <span class="m-led"></span>
+  <span class="m-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9z"/></svg>
+  </span>
+  <span class="m-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+  <span class="m-label" id="musicLabel">Play OST</span>
+</button>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// Loading screen dismiss
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('loading-screen').classList.add('hide');
+  }, 2400);
+});
+
+// Intersection Observer: fade-in panels on scroll
+var panelObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.08,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+document.querySelectorAll('.panel:not(.cover-panel), .appendix').forEach(function(el) {
+  panelObserver.observe(el);
+});
+
+// Animate bar chart heights on scroll
+var barChartObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var bars = entry.target.querySelectorAll('.bar');
+      bars.forEach(function(bar) {
+        var h = bar.style.height;
+        bar.style.height = '0';
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            bar.style.height = h;
+          });
+        });
+      });
+      barChartObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.bar-chart').forEach(function(el) {
+  barChartObserver.observe(el);
+});
+
+// Animate recon bars on scroll
+var reconObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var bars = entry.target.querySelectorAll('.bar-h');
+      bars.forEach(function(bar) {
+        var w = bar.style.width;
+        bar.style.width = '0';
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            bar.style.width = w;
+          });
+        });
+      });
+      reconObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.recon-bar').forEach(function(el) {
+  reconObserver.observe(el);
+});
+
+// ===== MUSIC PLAYER v5 (verbose step-by-step debugging) =====
+window.__MUSIC_LOG = [];
+function _mlog(msg){
+  window.__MUSIC_LOG.push(new Date().toISOString().slice(11,19) + ' ' + msg);
+  var st = document.getElementById('enterStatus');
+  if(st) st.textContent = '> ' + msg;
+}
+
+_mlog('script:start');
+
+(function(){
+  try { sessionStorage.removeItem('ostPaused'); } catch(e){}
+  _mlog('cleanup:done');
+
+  var audio = document.getElementById('bgMusic');
+  var btn = document.getElementById('musicBtn');
+  var label = document.getElementById('musicLabel');
+  var overlay = document.getElementById('enter-overlay');
+  var enterBtn = document.getElementById('enterBtn');
+  var enterSkip = document.getElementById('enterSkip');
+
+  if(!audio){ _mlog('FAIL: no audio element'); return; }
+  if(!enterBtn){ _mlog('FAIL: no enterBtn'); return; }
+  if(!overlay){ _mlog('FAIL: no overlay'); return; }
+  _mlog('elements:found, ready');
+
+  var TARGET_VOL = 0.45;
+
+  function setLabel(text, isPlaying){
+    if(label) label.textContent = text;
+    if(btn) btn.classList.toggle('playing', !!isPlaying);
+  }
+
+  function dismissOverlay(){
+    overlay.classList.add('hide');
+    setTimeout(function(){ overlay.style.display = 'none'; }, 900);
+  }
+
+  // Expose to global so inline onclick can call it (bulletproof)
+  window.__startOST = function(ev){
+    _mlog('click:received via ' + (ev && ev.type || 'unknown'));
+    try {
+      audio.volume = TARGET_VOL;
+      audio.muted = false;
+      _mlog('audio:configured');
+      var p = audio.play();
+      _mlog('play:invoked type=' + (p && typeof p.then === 'function' ? 'Promise' : typeof p));
+      if(p && p.then){
+        p.then(function(){
+          _mlog('play:RESOLVED — playing');
+          setLabel('Playing', true);
+          setTimeout(dismissOverlay, 400);
+        }).catch(function(err){
+          _mlog('play:REJECTED ' + (err && err.name) + ': ' + (err && err.message));
+          setLabel('Play OST');
+          setTimeout(dismissOverlay, 2500);
+        });
+      } else {
+        _mlog('play:non-promise (old browser)');
+        setLabel('Playing', true);
+        setTimeout(dismissOverlay, 400);
+      }
+    } catch(err){
+      _mlog('THREW: ' + err.message);
+      setTimeout(dismissOverlay, 2500);
+    }
+  };
+
+  window.__skipOST = function(ev){
+    _mlog('skip:clicked');
+    setLabel('Play OST');
+    dismissOverlay();
+  };
+
+  // Also bind via addEventListener as redundant backup
+  enterBtn.addEventListener('click', window.__startOST, false);
+  enterSkip.addEventListener('click', window.__skipOST, false);
+
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(audio.paused){
+        audio.volume = TARGET_VOL;
+        audio.play().then(function(){ setLabel('Playing', true); }).catch(function(){ setLabel('Play OST'); });
+      } else {
+        audio.pause();
+        setLabel('Play OST');
+      }
+    }, false);
+  }
+
+  audio.addEventListener('play', function(){ setLabel('Playing', true); });
+  audio.addEventListener('pause', function(){ if(!audio.ended) setLabel('Play OST'); });
+  audio.addEventListener('error', function(){
+    if(audio.networkState === 3) _mlog('audio:NETWORK_NO_SOURCE all failed');
+  });
+  audio.addEventListener('canplay', function(){ _mlog('audio:canplay (' + (audio.currentSrc||'').slice(-40) + ')'); });
+
+  _mlog('init:complete, click ENTER');
+})();
+</script>
+
+</body>
+</html>
