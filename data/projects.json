@@ -165,11 +165,11 @@
   ],
   "year": "2026",
   "role": "Peneliti",
-  "summary": "Riset dua kerentanan kritis PHP (CVE-2026-109618 dan CVE-2026-109619, CVSS 9.2): inventaris versi PHP, mitigasi sementara, aktivasi signature WAF, dan video edukasi alur penanganan defensif.",
+  "summary": "Riset dua kerentanan kritis PHP (CVE-2026-109618 dan CVE-2026-109619, CVSS 9.2): inventaris versi PHP, langkah mitigasi, aktivasi signature WAF, dan video edukasi alur penanganan defensif.",
   "highlights": [
-   "Alur defensif enam langkah: inventarisasi, verifikasi, mitigasi sementara, patch, validasi, pemantauan",
+   "Alur defensif enam langkah: inventarisasi, verifikasi, mitigasi, patch, validasi, pemantauan",
    "Versi perbaikan resmi 8.5.12, 8.4.27, 8.3.36, dan 8.2.35 dirangkum bersama catatan untuk PHP 8.1 ke bawah",
-   "Mitigasi sementara php.ini dan pembatasan ukuran body di reverse proxy, disusul signature WAF"
+   "Mitigasi lewat php.ini dan pembatasan ukuran body di reverse proxy, disusul signature WAF"
   ],
   "url": null,
   "media": {
@@ -1241,31 +1241,6 @@
   "featured": false
  },
  {
-  "slug": "respons-insiden-forensik-server-email",
-  "title": "Respons insiden dan forensik server email",
-  "client": "Dirahasiakan",
-  "category": "security",
-  "stack": [
-   "Server email Linux",
-   "Mail gateway",
-   "ufw",
-   "fail2ban",
-   "Forensik Linux",
-   "DNSBL"
-  ],
-  "year": "2026",
-  "role": "Penanggap insiden",
-  "summary": "Containment dan pembersihan server email yang dikompromi, pengumpulan bukti dan daftar IOC, hardening akses, serta penanganan dampak reputasi pengiriman email di relay.",
-  "highlights": [
-   "Load server turun dari 19,69 ke 0,57 setelah containment",
-   "Paket bukti forensik (±13 MB) dan daftar IOC terdokumentasi",
-   "Hardening: SSH hanya kunci, fail2ban dengan tiga jail, blokir lewat ufw"
-  ],
-  "url": null,
-  "media": null,
-  "featured": false
- },
- {
   "slug": "respons-insiden-forensik-server-virtualisasi",
   "title": "Respons insiden dan forensik server virtualisasi",
   "client": "Dirahasiakan",
@@ -1693,21 +1668,18 @@
   "featured": false
  },
  {
-  "slug": "riset-cve-nginx-nginx2root",
-  "title": "Riset CVE NGINX: NGINX2Root, Rift, Nginx UI",
+  "slug": "riset-cve-nginx",
+  "title": "Riset CVE NGINX: NGINX Rift dan Nginx UI",
   "client": "Riset mandiri",
   "category": "research",
   "stack": [
    "NGINX Plus",
-   "NGINX App Protect",
-   "HTTP/2",
-   "SCTP"
+   "NGINX App Protect"
   ],
   "year": "2026",
   "role": "Peneliti",
-  "summary": "Penilaian keterpaparan dan mitigasi atas kerentanan NGINX yang dipublikasikan, mencakup kajian konfigurasi, uji PoC terkendali, mitigasi sementara, dan rencana upgrade.",
+  "summary": "Penilaian keterpaparan atas kerentanan NGINX yang sudah dipublikasikan: kajian konfigurasi, uji PoC terkendali, dan penerapan patch lewat rolling upgrade.",
   "highlights": [
-   "NGINX2Root (CVE-2026-123007 dkk): mitigasi sementara dengan menonaktifkan HTTP/2 dan memblokir modul SCTP hingga patch",
    "CVE-2026-42945 (NGINX Rift): PoC diuji dan patch diterapkan lewat rolling upgrade",
    "CVE-2026-27944 (IDOR pada Nginx UI, CVSS 9.8): penilaian kerentanan terdokumentasi"
   ],
