@@ -1,0 +1,218 @@
+/* wwdc-frontend-design — wwdc.css
+   Sumber kebenaran tunggal untuk token dan primitif. Salin utuh ke proyek.
+   Yang boleh diubah per produk: --tint, --tint-text, --page-max. Selebihnya dipakai apa adanya.
+   Setiap warna punya nilai terang dan gelap lewat light-dark(), jadi dua tema selalu ada.
+   Token baru milik produk ditambahkan di blok :root kedua di bawah berkas ini, juga dengan light-dark(). */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Font ----------
+     SF Pro tidak berlisensi untuk di-embed sebagai webfont. Pakai font sistem;
+     Inter hanya cadangan di perangkat non-Apple (muat sendiri bila perlu). */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Warna: permukaan ---------- */
+  --bg: light-dark(#ffffff, #000000);            /* kanvas */
+  --bg-2: light-dark(#f5f5f7, #161617);          /* tile, kelompok, bento */
+  --bg-3: light-dark(#ffffff, #1c1c1e);          /* kartu di atas --bg-2, sheet */
+  --fill: light-dark(rgb(120 120 128 / .12), rgb(120 120 128 / .24));    /* kontrol, chip, input */
+  --fill-2: light-dark(rgb(120 120 128 / .08), rgb(120 120 128 / .16));  /* hover, baris terpilih */
+  --separator: light-dark(rgb(0 0 0 / .10), rgb(255 255 255 / .12));
+
+  /* ---------- Warna: teks ---------- */
+  --label: light-dark(#1d1d1f, #f5f5f7);         /* teks utama */
+  --label-2: light-dark(#636366, #a1a1a6);       /* teks sekunder: >= 4.5:1 di --bg, --bg-2, --bg-3, dan di atas --fill */
+  --label-3: light-dark(#86868b, #6e6e73);       /* HANYA placeholder, ikon dekoratif, teks >= 24px */
+
+  /* ---------- Warna: aksen (satu per produk) ---------- */
+  --tint: #0071e3;                               /* isian tombol utama, teks putih 4.7:1 */
+  --tint-text: light-dark(#0060c0, #2997ff);     /* tautan, ikon aktif, teks beraksen */
+  --on-tint: #ffffff;
+  --focus: light-dark(rgb(0 113 227 / .55), rgb(41 151 255 / .65));
+
+  /* ---------- Warna: semantik (aman untuk teks, >= 4.5:1) ----------
+     Dipakai untuk STATUS, bukan dekorasi. */
+  --green: light-dark(#1a7030, #30d158);
+  --orange: light-dark(#c93400, #ff9f0a);
+  --red: light-dark(#d70015, #ff453a);
+  --yellow: light-dark(#b25000, #ffd60a);
+  --purple: light-dark(#8944ab, #bf5af2);
+  --pink: light-dark(#d30f45, #ff375f);
+  --teal: light-dark(#0071a4, #64d2ff);
+  --indigo: light-dark(#3634a3, #7d7aff);
+
+  /* ---------- Material kaca (lapisan navigasi dan kontrol saja) ---------- */
+  --glass-bg: light-dark(rgb(255 255 255 / .64), rgb(30 30 32 / .58));
+  --glass-solid: light-dark(#f5f5f7, #1c1c1e);   /* pengganti saat blur tidak tersedia */
+  --glass-stroke: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .14));
+  --glass-highlight: light-dark(rgb(255 255 255 / .75), rgb(255 255 255 / .16));
+  --glass-filter: blur(24px) saturate(180%);
+  --glass-shadow: 0 8px 32px light-dark(rgb(0 0 0 / .12), rgb(0 0 0 / .42));
+  --scrim: light-dark(rgb(0 0 0 / .28), rgb(0 0 0 / .56));   /* tirai di belakang sheet */
+
+  /* ---------- Radius ----------
+     Sudut konsentris berlaku bila padding induk < radiusnya: radius anak = radius induk - padding (.concentric).
+     Bila padding >= radius (mis. .tile), anak memakai --r-lg atau lebih kecil. */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;      /* tile bento, panel, sheet */
+  --r-capsule: 999px;
+
+  /* ---------- Jarak (kelipatan 4) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-24: 96px; --s-32: 128px;
+  --page-max: 1120px;
+  --hit: 44px;       /* target pada pointer kasar (sentuh) */
+  --hit-fine: 32px;  /* target minimum pada pointer halus (mouse) */
+
+  /* ---------- Gerak ---------- */
+  --dur-1: 180ms;    /* hover, tekan */
+  --dur-2: 380ms;    /* perubahan keadaan, panel */
+  --dur-3: 800ms;    /* reveal keynote */
+  --ease: cubic-bezier(.28, .11, .32, 1);        /* perpindahan biasa */
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);    /* sheet, panel geser */
+  /* Spring teredam (rasio redaman .85): untuk benda yang digerakkan pengguna. Pakai durasi --dur-2 ke atas. */
+  --spring: linear(0, 0.005 1.2%, 0.022 2.8%, 0.097 6.2%, 0.507 19.2%, 0.686 26%, 0.755 29.2%, 0.813 32.5%, 0.863 36%, 0.903 39.5%, 0.938 43.5%, 0.965 48%, 0.985 53%, 0.997 58.5%, 1.006 71%, 1.002);
+  /* Spring memantul (rasio redaman .7): hanya untuk satu momen yang dirayakan. */
+  --spring-bouncy: linear(0, 0.007 1.2%, 0.027 2.5%, 0.113 5.5%, 0.585 16.5%, 0.781 22%, 0.857 24.8%, 0.917 27.5%, 0.963 30.2%, 1 33.2%, 1.02 35.8%, 1.035 38.5%, 1.043 41.2%, 1.046 44.5%, 1.042 49.5%, 1.015 63.5%, 1.003 72.5%, 0.998 83.2%, 0.999);
+}
+
+/* Tema paksa lewat atribut; tanpa atribut mengikuti sistem. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- Dasar ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  font: 400 1.0625rem/1.47 var(--font-sans);
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Skala teks: aplikasi (text style Apple) ----------
+   Sepuluh ukuran ini saja. Tidak ada 12.5px, 14px, atau 14.5px. */
+.t-large-title { font: 700 2.125rem/1.2 var(--font-sans);  letter-spacing: -0.024em; }  /* 34 */
+.t-title1      { font: 700 1.75rem/1.21 var(--font-sans);  letter-spacing: -0.022em; }  /* 28 */
+.t-title2      { font: 600 1.375rem/1.27 var(--font-sans); letter-spacing: -0.018em; }  /* 22 */
+.t-title3      { font: 600 1.25rem/1.25 var(--font-sans);  letter-spacing: -0.016em; }  /* 20 */
+.t-headline    { font: 600 1.0625rem/1.3 var(--font-sans); letter-spacing: -0.014em; }  /* 17 */
+.t-body        { font: 400 1.0625rem/1.47 var(--font-sans); letter-spacing: -0.012em; } /* 17 */
+.t-callout     { font: 400 1rem/1.4 var(--font-sans);      letter-spacing: -0.01em; }   /* 16 */
+.t-subhead     { font: 400 .9375rem/1.35 var(--font-sans); letter-spacing: -0.008em; }  /* 15 */
+.t-footnote    { font: 400 .8125rem/1.38 var(--font-sans); letter-spacing: 0; }         /* 13 */
+.t-caption     { font: 400 .75rem/1.33 var(--font-sans);   letter-spacing: 0; }         /* 12 */
+
+/* ---------- Skala teks: keynote ---------- */
+.k-hero     { font: 700 clamp(3rem, 1.2rem + 6.4vw, 6.5rem)/1.03 var(--font-sans); letter-spacing: -0.032em; text-wrap: balance; }
+.k-headline { font: 700 clamp(2.25rem, 1.2rem + 3.8vw, 4.5rem)/1.06 var(--font-sans); letter-spacing: -0.028em; text-wrap: balance; }
+.k-eyebrow  { font: 600 clamp(1.1875rem, 1rem + .6vw, 1.5rem)/1.2 var(--font-sans); letter-spacing: -0.012em; color: var(--label-2); }
+.k-intro    { font: 500 clamp(1.1875rem, 1rem + .7vw, 1.5rem)/1.38 var(--font-sans); letter-spacing: -0.014em; color: var(--label-2); text-wrap: pretty; }
+.k-stat     { font: 700 clamp(4.5rem, 2rem + 9vw, 10rem)/.95 var(--font-rounded); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.k-stat-sm  { font: 700 clamp(3rem, 1.6rem + 3.6vw, 5rem)/1 var(--font-rounded); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }  /* angka di dalam tile */
+.k-stat small, .k-stat-sm small { font-size: .42em; letter-spacing: -0.02em; }                      /* satuan: GB, %, detik */
+.k-stat .op, .k-stat-sm .op { font-size: .5em; font-weight: 600; vertical-align: .2em; margin-right: .08em; }  /* operator: \2264 \2265 */
+
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); letter-spacing: 0; }
+
+/* ---------- Kaca ---------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: .5px solid var(--glass-stroke);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-solid); }
+}
+
+/* ---------- Permukaan konten (buram) ---------- */
+.tile { background: var(--bg-2); border-radius: var(--r-xl); padding: var(--s-8); }
+.card { background: var(--bg-3); border-radius: var(--r-lg); padding: var(--s-5); }
+
+/* Sudut konsentris: set --r dan --pad di induk, anak memakai --r-inner. */
+.concentric { border-radius: var(--r); padding: var(--pad); --r-inner: max(var(--r-xs), calc(var(--r) - var(--pad))); }
+.concentric > * { border-radius: var(--r-inner); }
+
+/* ---------- Kontrol ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--hit); padding: 0 var(--s-5);
+  border: 0; border-radius: var(--r-capsule);
+  background: var(--tint); color: var(--on-tint);
+  font: 500 1.0625rem/1 var(--font-sans); letter-spacing: -0.012em; text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-2) var(--spring), opacity var(--dur-1) var(--ease);
+}
+.btn:hover { opacity: .88; }
+.btn:active { transform: scale(.97); }
+.btn--quiet { background: var(--fill); color: var(--label); }
+.btn--link { background: none; color: var(--tint-text); padding: 0; min-height: 0; }
+.btn--link::after { content: "\203A"; margin-left: .25em; }   /* › */
+
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: var(--hit-fine); padding: 0 var(--s-3);
+  border-radius: var(--r-capsule); background: var(--fill);
+  font: 400 .9375rem/1 var(--font-sans); color: var(--label);
+}
+@media (pointer: coarse) { .chip { min-height: var(--hit); } }
+
+.hairline { border: 0; border-top: .5px solid var(--separator); margin: 0; }
+
+/* ---------- Sheet (panel geser di layar sempit, dialog) ----------
+   Buram, di atas tirai. Buka dengan menambah .is-open pada .sheet dan .scrim. */
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--dur-2) var(--ease); }
+.scrim.is-open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; inset: auto 0 0 0; z-index: 41; max-height: 88dvh; overflow: auto;
+  background: var(--bg-3); border-radius: var(--r-xl) var(--r-xl) 0 0; padding: var(--s-5);
+  box-shadow: var(--glass-shadow);
+  transform: translateY(100%); visibility: hidden;
+  transition: transform var(--dur-2) var(--ease-sheet), visibility 0s var(--dur-2);
+}
+.sheet.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+
+/* ---------- Reveal saat masuk layar (keynote) ----------
+   Tambahkan .is-in lewat IntersectionObserver. Tanpa JS, konten tetap terlihat. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(24px) scale(.985); }
+  .js .reveal.is-in {
+    opacity: 1; transform: none;
+    transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease-sheet);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+/* ---------- Preferensi aksesibilitas (wajib ikut tersalin) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: light-dark(#424245, #d2d2d7);
+    --separator: light-dark(rgb(0 0 0 / .4), rgb(255 255 255 / .45));
+    --glass-stroke: light-dark(rgb(0 0 0 / .4), rgb(255 255 255 / .5));
+  }
+  .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .glass, .tile, .card, .chip, .sheet { border: 1px solid CanvasText; }
+}

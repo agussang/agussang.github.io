@@ -1,0 +1,72 @@
+{
+  "name": "Agus Setiawan",
+  "headline": "Chief Technology Officer · PT Digital Mahadata Prima",
+  "hero_title_html": "Membangun. <span class=\"grad\">Mengamankan.</span>",
+  "tagline": "Chief Technology Officer di PT Digital Mahadata Prima. Saya merancang, membangun, dan mengoperasikan aplikasi, infrastruktur, dan keamanan untuk instansi pemerintah dan korporasi.",
+  "location": "Jawa Timur, Indonesia",
+  "about": "Chief Technology Officer dengan latar belakang system engineering, jaringan, dan keamanan sejak 2015. Mengerjakan sistem dari arsitektur sampai operasional: sistem informasi pemerintah dan pendidikan, platform AI dokumen, WAF dan load balancer, Kubernetes, serta respons insiden. Security researcher, SRE, dan pegiat open source.",
+  "cta": "Terbuka untuk kolaborasi di bidang rekayasa perangkat lunak, infrastruktur, dan keamanan.",
+  "hero_project": "primadoc",
+  "links": {
+    "linkedin": "https://id.linkedin.com/in/agus-setiawan-1a123519b",
+    "github": "https://github.com/agussang"
+  },
+  "cv_pdf": "assets/cv/Agus-Setiawan-CV.pdf",
+  "experience": [
+    {
+      "period": "2024 – sekarang",
+      "title": "Chief Technology Officer",
+      "company": "PT Digital Mahadata Prima",
+      "points": [
+        "Memimpin arsitektur dan pengembangan produk serta proyek klien: sistem informasi, platform AI dokumen, dan portal publik",
+        "Mengoperasikan infrastruktur produksi: load balancer NGINX Plus dengan WAF, Kubernetes, dan pipeline sertifikat TLS",
+        "Menangani keamanan dari hulu ke hilir: managed WAF, respons insiden, forensik, uji penetrasi, dan riset kerentanan"
+      ]
+    },
+    {
+      "period": "Okt 2020 – 2024",
+      "title": "Assistant Manager System & Development",
+      "company": "PT Prima Mandiri Komunikasi",
+      "location": "Surabaya"
+    },
+    {
+      "period": "Des 2019 – Okt 2020",
+      "title": "Senior System Administrator",
+      "company": "PT Prima Mandiri Komunikasi",
+      "location": "Surabaya"
+    },
+    {
+      "period": "Mar 2017 – Des 2019",
+      "title": "Information Technology Network Specialist",
+      "company": "PT Prima Master Bank",
+      "location": "Surabaya",
+      "points": ["Network & security engineer: pengelolaan keamanan jaringan komunikasi dan keamanan server"]
+    },
+    {
+      "period": "Sep 2015 – Feb 2017",
+      "title": "System Engineer",
+      "company": "PT Anugerah Smartbit Indonesia",
+      "location": "Surabaya"
+    }
+  ],
+  "education": [
+    { "school": "Institut Teknologi Adhi Tama Surabaya", "degree": "Sarjana (S1), Teknologi Informasi", "period": "2009 – 2013" }
+  ],
+  "skills": [
+    { "group": "Backend", "items": ["Laravel / PHP", "NestJS", "Fastify", "FastAPI / Python"] },
+    { "group": "Frontend", "items": ["Vue 3", "React", "Next.js", "Nuxt", "Inertia.js", "TypeScript", "Tailwind CSS"] },
+    { "group": "Data", "items": ["PostgreSQL", "MySQL / MariaDB", "Redis", "Elasticsearch", "InfluxDB"] },
+    { "group": "Infrastruktur & DevOps", "items": ["Kubernetes (RKE)", "Docker", "NGINX Plus", "Pacemaker / Corosync", "Grafana", "ELK", "Let's Encrypt"] },
+    { "group": "Keamanan", "items": ["NGINX App Protect WAF", "Respons insiden & forensik", "Uji penetrasi (OWASP, PTES)", "Trend Micro Vision One", "Cisco Secure Email Gateway", "WireGuard"] },
+    { "group": "AI", "items": ["OCR (RapidOCR, PaddleOCR)", "vLLM", "Model visi-bahasa", "InsightFace", "ComfyUI"] }
+  ],
+  "certifications": [
+    { "name": "Certified Associate in Project Management (CAPM)", "issuer": "Project Management Institute", "year": "2021 – 2024" },
+    { "name": "Architecting with Google Kubernetes Engine Specialization", "issuer": "Coursera", "year": "2020" },
+    { "name": "Architecting with Google Kubernetes Engine: Foundations", "issuer": "Coursera", "year": "2019" },
+    { "name": "Architecting with Google Kubernetes Engine: Workloads", "issuer": "Coursera", "year": "2019" },
+    { "name": "Google Cloud Platform Fundamentals: Core Infrastructure", "issuer": "Coursera", "year": "2019" },
+    { "name": "Kubernetes in the Google Cloud", "issuer": "Qwiklabs", "year": "2019" },
+    { "name": "DevOps Essentials", "issuer": "Qwiklabs", "year": "2019" }
+  ]
+}

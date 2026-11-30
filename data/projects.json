@@ -1,0 +1,1718 @@
+[
+ {
+  "slug": "primadoc",
+  "title": "PrimaDoc — document intelligence on-premise",
+  "client": "Produk PT Digital Mahadata Prima",
+  "category": "ai",
+  "stack": [
+   "Python 3.12",
+   "FastAPI",
+   "PostgreSQL 16",
+   "React 18",
+   "Docker Compose",
+   "RapidOCR",
+   "PaddleOCR-VL",
+   "Qwen3-VL",
+   "vLLM"
+  ],
+  "year": "2026",
+  "role": "Pengembang utama",
+  "summary": "Platform document intelligence on-premise dan air-gapped: dokumen PDF/foto dibaca OCR dan model visi-bahasa, diklasifikasi, diekstraksi field-nya dengan bukti lokasi, ditinjau manusia, lalu dapat dicari dan ditanyai lewat chat berbasis sitasi.",
+  "highlights": [
+   "Alur ingest, security gate, OCR router CPU/GPU, klasifikasi bertingkat, ekstraksi ber-grounding, human review, indeks hibrida dan DocChat",
+   "19 kelas dokumen aktif, 13 peran, 26 izin, 103 operasi OpenAPI, migrasi Alembic 0001-0028 (README v2.1.1)",
+   "Gerbang rilis v2.1.1 lolos 13 butir; uji otomatis 1.144 pytest dan 521 vitest (README)"
+  ],
+  "url": null,
+  "media": {
+   "type": "video",
+   "src": "assets/projects/primadoc.mp4",
+   "poster": "assets/projects/primadoc.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "event-by-indonesia",
+  "title": "Event by Indonesia",
+  "client": "Kementerian Pariwisata RI",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 12",
+   "Next.js 16",
+   "TypeScript",
+   "MySQL 8",
+   "Tailwind CSS 4",
+   "MinIO",
+   "PM2"
+  ],
+  "year": "2025–2026",
+  "role": null,
+  "summary": "Platform manajemen event pariwisata nasional: pengajuan proposal event, direktori venue dan hotel, serta inventaris MICE dengan verifikasi berjenjang (Pemda ke Pusat). Dibangun sebagai monorepo backend API dan frontend multi-bahasa.",
+  "highlights": [
+   "Alur proposal: Draft, Submitted, Administration Review, Curator Review, Verificator Review, Approved/Rejected",
+   "Dashboard multi-peran (admin Asdep, kurator, verifikator, pengguna) dan antarmuka dua bahasa (id/en)",
+   "Deploy produksi pada 4 VM (reverse proxy, aplikasi, database, penyimpanan MinIO) dan lingkungan sandbox terpisah"
+  ],
+  "url": "https://event.kemenpar.go.id",
+  "media": {
+   "type": "video",
+   "src": "assets/projects/event-by-indonesia.mp4",
+   "poster": "assets/projects/event-by-indonesia.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "lms-eduhub-multitenant",
+  "title": "LMS EduHub multi-tenant (Poltekpel)",
+  "client": "Politeknik Pelayaran (Surabaya, Banten) dan corporate university",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "Nuxt 3",
+   "Vue 3",
+   "MySQL",
+   "Docker",
+   "JWT"
+  ],
+  "year": "2026",
+  "role": "Lead engineer",
+  "summary": "Learning management system untuk politeknik pelayaran yang dikembangkan menjadi platform multi-tenant: katalog pelatihan bersama, kurikulum master, jadwal pelajaran, sinkronisasi dengan SIAKAD, dan sertifikat ber-QR.",
+  "highlights": [
+   "Model tenancy 1 DB + tenant_id dengan global scope, dimulai 24 Agustus 2026",
+   "Kurikulum master dari SK 2026: 10 kurikulum, 204 mata kuliah",
+   "Direncanakan menggantikan Moodle untuk taruna (fase T1–T5 bertahap)"
+  ],
+  "url": "https://siadik.poltekpel-sby.ac.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/lms-eduhub.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "website-tps-surabaya",
+  "title": "Website Terminal Petikemas Surabaya",
+  "client": "PT Terminal Petikemas Surabaya (Pelindo)",
+  "category": "web",
+  "stack": [
+   "Bun",
+   "React 18",
+   "Tailwind CSS",
+   "PostgreSQL",
+   "Prisma",
+   "Docker",
+   "NGINX WAF"
+  ],
+  "year": "2025–2026",
+  "role": "Pengembang dan pemelihara",
+  "summary": "Pemeliharaan, pengembangan, dan migrasi situs resmi TPS Surabaya dari arsitektur lama (IIS/ASP.NET + CMS Prasi) ke Docker + Bun + SSR di balik NGINX WAF, termasuk hardening keamanan, 2FA email OTP, dan caching HTML sisi server.",
+  "highlights": [
+   "Performa beranda 897 ms menjadi 16 ms dengan caching HTML sisi server (laporan pelaksanaan Mei 2026)",
+   "85 kasus pemeliharaan ditutup, 41 di antaranya pembaruan keamanan (Okt 2025 s.d. Mei 2026)",
+   "WAF NGINX App Protect memblokir 10 dari 10 skenario uji"
+  ],
+  "url": "https://www.tps.co.id",
+  "media": {
+   "type": "video",
+   "src": "assets/projects/website-tps-surabaya.mp4",
+   "poster": "assets/projects/website-tps-surabaya.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "vms-one-gate",
+  "title": "VMS One Gate — manajemen pengunjung PLTU",
+  "client": "Sektor pembangkit listrik",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 12",
+   "Inertia.js",
+   "Vue 3",
+   "Tailwind CSS",
+   "Three.js",
+   "PostgreSQL 16",
+   "Laravel Reverb",
+   "FastAPI",
+   "InsightFace",
+   "HikCentral Artemis OpenAPI",
+   "Playwright"
+  ],
+  "year": "2026",
+  "role": "Pengembang utama",
+  "summary": "Visitor Management System untuk PLTU yang terhubung ke HikCentral Professional: registrasi tamu mandiri, persetujuan oleh karyawan tuan rumah, QR dan kartu RFID, serta pelacakan pergerakan. VMS menjadi system of record, HikCentral menjadi mesin akses (face recognition 1:N dan pintu).",
+  "highlights": [
+   "Integrasi HikCentral lewat Artemis OpenAPI (AK/SK); person tamu dihapus dari HikCentral saat checkout atau kedaluwarsa agar pustaka wajah tetap ramping",
+   "Layanan face-service terpisah (FastAPI + InsightFace) untuk pemeriksaan kualitas foto wajah",
+   "16 berkas uji E2E Playwright; 418 commit git sejak 27 Agu sampai 22 Okt 2026"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/vms-one-gate.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "riset-php2shell",
+  "title": "Riset PHP2Shell: inventaris dan mitigasi",
+  "client": "Riset mandiri",
+  "category": "research",
+  "stack": [
+   "PHP",
+   "NGINX App Protect",
+   "php-fpm",
+   "bash"
+  ],
+  "year": "2026",
+  "role": "Peneliti",
+  "summary": "Riset dua kerentanan kritis PHP (CVE-2026-109618 dan CVE-2026-109619, CVSS 9.2): inventaris versi PHP, mitigasi sementara, aktivasi signature WAF, dan video edukasi alur penanganan defensif.",
+  "highlights": [
+   "Alur defensif enam langkah: inventarisasi, verifikasi, mitigasi sementara, patch, validasi, pemantauan",
+   "Versi perbaikan resmi 8.5.12, 8.4.27, 8.3.36, dan 8.2.35 dirangkum bersama catatan untuk PHP 8.1 ke bawah",
+   "Mitigasi sementara php.ini dan pembatasan ukuran body di reverse proxy, disusul signature WAF"
+  ],
+  "url": null,
+  "media": {
+   "type": "video",
+   "src": "assets/projects/riset-php2shell.mp4",
+   "poster": "assets/projects/riset-php2shell.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "simpel-modul-lsp",
+  "title": "Modul LSP SIMPEL: monitoring dan e-rekomendasi",
+  "client": "PPSDM Perhubungan Laut, Kemenhub",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "Vue 3",
+   "PostgreSQL",
+   "State machine",
+   "Kubernetes"
+  ],
+  "year": "2026",
+  "role": "Lead engineer",
+  "summary": "Tiga modul baru SIMPEL yang diturunkan dari dua SOP (ditetapkan 10 Agustus 2026): monitoring sertifikasi LSP, e-rekomendasi pendirian LSP berbasis checklist, dan pelaksanaan diklat dengan impor peserta format BNSP REV5.",
+  "highlights": [
+   "E-Rekomendasi: checklist 27 item (26 wajib) dengan verifikasi Pusbang",
+   "Impor peserta format REV5 (18 kolom) dan rekap K/BK ke Monev",
+   "Dipaparkan dalam sosialisasi Zoom 12 November 2026 dengan panduan 35 halaman"
+  ],
+  "url": null,
+  "media": {
+   "type": "video",
+   "src": "assets/projects/simpel-lsp.mp4",
+   "poster": "assets/projects/simpel-lsp.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "dashkin-sipco",
+  "title": "DashKin / SIPCO pelaporan capaian kinerja",
+  "client": "BPSDM Perhubungan",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "PHP 8.1",
+   "MySQL",
+   "Chart.js",
+   "Maatwebsite Excel"
+  ],
+  "year": "2025–2026",
+  "role": "Lead developer",
+  "summary": "Menggantikan rekap Excel antara 32 satker dan kantor pusat: UPT mengisi capaian kinerja, output, dan anggaran langsung di aplikasi, lalu hasilnya diagregasi per satker, per matra, dan keseluruhan.",
+  "highlights": [
+   "32 satker dan 28 IKK dengan 4 IKP yang dihitung otomatis",
+   "4 peran akses dengan pembatasan per satker (multi-tenant scoping)",
+   "Agregasi IKK dengan 4 metode dan unduh Excel"
+  ],
+  "url": "https://dashkin.smartmanagement.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/dashkin-sipco.jpg"
+  },
+  "featured": true
+ },
+ {
+  "slug": "managed-waf-nginx-terminal-petikemas",
+  "title": "Managed WAF NGINX untuk terminal petikemas",
+  "client": "Operator terminal petikemas",
+  "category": "security",
+  "stack": [
+   "NGINX Plus",
+   "NGINX App Protect",
+   "Pacemaker/Corosync",
+   "Logstash",
+   "Elasticsearch",
+   "Grafana",
+   "Git"
+  ],
+  "year": "2026",
+  "role": "Engineer managed service WAF",
+  "summary": "Pengelolaan WAF NGINX Plus dengan App Protect pada dua node aktif-siaga untuk domain-domain operator terminal: aktivasi bertahap, tuning policy per aplikasi, penanganan false positive, patching, dan pelaporan.",
+  "highlights": [
+   "Aktivasi WAF bertahap per subdomain dengan policy disesuaikan jenis aplikasi (ASP.NET, API mobile, Next.js)",
+   "Dashboard Grafana SOC delapan bagian dengan deep dive dan pencarian Support ID",
+   "Rolling upgrade kedua node tanpa downtime (R35 ke R36 dan patch lanjutan)"
+  ],
+  "url": null,
+  "media": null,
+  "featured": true
+ },
+ {
+  "slug": "load-balancer-multi-tenant-kubernetes",
+  "title": "Load balancer multi-tenant + Kubernetes",
+  "client": "Penyedia hosting aplikasi pemerintah dan pendidikan",
+  "category": "network",
+  "stack": [
+   "NGINX Plus",
+   "NGINX App Protect",
+   "Kubernetes/RKE",
+   "NFS",
+   "MariaDB",
+   "Docker"
+  ],
+  "year": "2026",
+  "role": "Operator dan administrator infrastruktur",
+  "summary": "Satu gerbang NGINX Plus dengan WAF yang meneruskan puluhan domain ke backend Kubernetes, termasuk penanganan 5xx, migrasi host basis data, dan perawatan node.",
+  "highlights": [
+   "43 domain dilayani melalui satu gerbang NGINX Plus + App Protect (per 19 Nov 2026)",
+   "Migrasi host basis data aplikasi ke MariaDB baru tanpa perubahan kode (konfigurasi .env)",
+   "Pembersihan disk pressure node dan rancangan rotasi log container"
+  ],
+  "url": null,
+  "media": null,
+  "featured": true
+ },
+ {
+  "slug": "bnba-api-desil",
+  "title": "API cek desil dan status bansos (DTSEN/BNBA)",
+  "client": "Dinas sosial provinsi",
+  "category": "aplikasi",
+  "stack": [
+   "Node.js 20",
+   "Fastify 5",
+   "MySQL",
+   "PM2",
+   "LRU cache"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Layanan API dan antarmuka web untuk memeriksa desil dan status bantuan sosial warga Jawa Timur berdasarkan NIK atau nomor KK, dengan cache dan indeks basis data teroptimasi.",
+  "highlights": [
+   "Pencarian per NIK (16 digit) atau per KK",
+   "Migrasi optimasi skema dan statistik (3 berkas SQL)",
+   "Fastify dengan helmet, cache LRU, dan deployment PM2"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/bnba-api.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "siakad-rpl-api-poltekpel",
+  "title": "API integrasi pendaftaran RPL SIAKAD Poltekpel",
+  "client": "Politeknik Pelayaran Surabaya",
+  "category": "aplikasi",
+  "stack": [
+   "PHP",
+   "REST API",
+   "Webhook",
+   "HMAC signature",
+   "Docker"
+  ],
+  "year": "2026",
+  "role": "Arsitek / full-stack",
+  "summary": "API bagi institusi mitra (dimulai dari Poltekpel Banten) untuk mengelola pendaftaran jalur Rekognisi Pembelajaran Lampau sendiri lalu mengirim data lulus seleksi ke SIAKAD Surabaya untuk pembuatan NIM dan akun otomatis.",
+  "highlights": [
+   "Spesifikasi API v1.0 terbit 8 Mei 2026 dengan 4 jalur RPL",
+   "UAT 12/12 lulus sesuai Lampiran C spesifikasi (12 Mei 2026)",
+   "Halaman admin kelola peserta dengan audit log anti-tampering dan diagnostik error"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/siakad-rpl-api.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "hikcentral-alert-gateway",
+  "title": "Alert Gateway HikCentral ke WhatsApp",
+  "client": "Klien swasta",
+  "category": "aplikasi",
+  "stack": [
+   "NestJS",
+   "PostgreSQL",
+   "Redis",
+   "Webhook",
+   "Watzap API"
+  ],
+  "year": "2026",
+  "role": "Analis dan perancang",
+  "summary": "Rancangan middleware yang menerima event face recognition HikCentral (blacklist dan wajah tak dikenal) lewat webhook, mengambil gambar kejadian, lalu meneruskannya ke grup WhatsApp dengan aturan routing, retry, dan dashboard pemantauan.",
+  "highlights": [
+   "Dokumen ruang lingkup memuat flowchart, DFD level 0 dan 1, serta ERD",
+   "Retry otomatis dipicu kode respons sinkron Watzap karena API tidak memberi tanda terima pengiriman",
+   "Routing penerima: grup default ditambah aturan per jenis event, kamera, atau area"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/hikcentral-alert-gateway.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "mcu-management-system",
+  "title": "MCU Management System",
+  "client": "Perusahaan energi nasional",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "Vue 3",
+   "MySQL",
+   "Spatie Permission",
+   "JWT",
+   "Firebase Cloud Messaging"
+  ],
+  "year": "2024–2026",
+  "role": null,
+  "summary": "Sistem web multi-peran untuk mengelola medical check-up karyawan: data pekerja, surat pengantar, pelaksanaan dan berkas MCU, monitoring derajat kesehatan dan kelaikan kerja, serta modul TAD, Security, dan Setting. Backend Laravel dengan frontend Vue terpisah.",
+  "highlights": [
+   "Dashboard monitoring dengan 12+ jenis grafik interaktif dan ekspor Excel (dokumen penawaran)",
+   "Modul: Admin Utama, TAD, Security, Setting, ditambah pengembangan modul Pasangan",
+   "Push notification, audit trail, soft delete dengan restore (dokumen penawaran)"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/mcu-management-system.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "myzerra",
+  "title": "MyZerra Smart Property Management",
+  "client": "Produk PT Digital Mahadata Prima",
+  "category": "aplikasi",
+  "stack": [
+   "NestJS",
+   "TypeScript",
+   "Prisma",
+   "PostgreSQL",
+   "React 18",
+   "Tailwind CSS",
+   "React Query",
+   "Flutter"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Sistem manajemen properti untuk klaster perumahan: penagihan IPL, tiket pengaduan, booking fasilitas, gerbang dan akses keamanan, PPOB, serta kontrol perangkat IoT rumah pintar. Mencakup panel admin multi-klaster dan aplikasi penghuni (Flutter).",
+  "highlights": [
+   "Modul: auth JWT, klaster, unit, penghuni, billing, tiket, fasilitas, keamanan/visitor, PPOB, IoT, langganan SaaS, onboarding, audit log",
+   "Arsitektur multi-tenant (peran SUPER_ADMIN, ADMIN, STAFF, SECURITY) dengan filter per klaster",
+   "33 tes e2e API penghuni lulus (tercatat di CLAUDE.md)"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/myzerra.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "e-dosen-bpsdmp",
+  "title": "SIDOSEN (E-Dosen / E-Tendik) BPSDMP",
+  "client": "BPSDM Perhubungan (Kemenhub)",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 12",
+   "PHP 8.2",
+   "PostgreSQL",
+   "Blade",
+   "S3 MinIO"
+  ],
+  "year": "2026",
+  "role": "Lead engineer",
+  "summary": "Sistem informasi tenaga pendidik (dosen, instruktur, widyaiswara, PTP, PLP) untuk BPSDMP Perhubungan, lengkap dengan master data kepegawaian, analisis GAP formasi, mutasi, akreditasi, impor data, dan REST API ber-token.",
+  "highlights": [
+   "REST API dosen dengan Bearer token dan filter satker/jenjang/status",
+   "Penyimpanan berkas dimigrasikan ke S3-compatible (MinIO) pada 10 Februari 2026"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/e-dosen.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "simkeuangan-sppd",
+  "title": "SIMKEUANGAN pengelolaan perjalanan dinas (SPPD)",
+  "client": "DPRD Provinsi Jawa Timur",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 12",
+   "PHP 8.4",
+   "MySQL",
+   "WhatsApp gateway",
+   "Docker"
+  ],
+  "year": "2023–2026",
+  "role": "Lead engineer",
+  "summary": "Aplikasi keuangan untuk pengajuan, persetujuan, perhitungan biaya berdasarkan SBM, pencairan, dan pelaporan SPPD, dengan notifikasi email dan WhatsApp serta ekspor Excel/PDF.",
+  "highlights": [
+   "Perhitungan otomatis biaya harian, hotel, dan transportasi berdasar SBM",
+   "Revamp tampilan dan upgrade ke Laravel 12/PHP 8.4 dirilis ke produksi 2026",
+   "Dasbor billing WhatsApp dan notifikasi multi-kanal"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/simkeu-sppd.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "simpel-bpsdm",
+  "title": "SIMPEL (Sistem Informasi Pelaporan) BPSDM Kemenhub",
+  "client": "BPSDM Perhubungan / PPSDM Perhubungan Laut",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "Vue 3",
+   "Vite",
+   "Pinia",
+   "Kubernetes",
+   "PostgreSQL"
+  ],
+  "year": "2022–2026",
+  "role": "Lead engineer",
+  "summary": "Sistem pelaporan lembaga diklat: backend API dan SPA Vue 3 yang melayani lemdik, Pusbang, dan pimpinan, termasuk API-Public bagi lemdik untuk mengirim data pelatihan dan pendidikan.",
+  "highlights": [
+   "API-Public ber-token dengan 3 grup peran (pendidikan, umum, pelatihan) dan log tiap request",
+   "Repo backend 1.182 commit dan frontend 915 commit (git 2022-10 s.d. 2026)",
+   "Berjalan sebagai pod Kubernetes dengan frontend statis dalam image"
+  ],
+  "url": "https://simpel.bpsdm.kemenhub.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/simpel.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "sipakeri",
+  "title": "SIPAKERI — portal magang, kunjungan, dan riset",
+  "client": "LPP TVRI Pusat (Direktorat Umum, Humas dan Protokol)",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 11",
+   "PHP 8.4",
+   "Vue 3",
+   "Inertia.js",
+   "TypeScript",
+   "Tailwind CSS",
+   "MySQL 8",
+   "Docker"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Portal terpusat untuk tiga layanan TVRI Pusat: Magang, Kunjungan Industri (TVRI VISIT), dan Riset (TVRI RISET), lengkap dengan pendaftaran online, cek status, dan panel admin dengan peran SUPER_ADMIN dan VERIFIKATOR.",
+  "highlights": [
+   "Tiga layanan dalam satu platform dengan pendaftaran online dan cek status",
+   "Dokumentasi sistem formal (ERD, DFD, screenshot) dan dokumen requirements/arsitektur",
+   "Berjalan di Docker di balik WAF pada server produksi TVRI"
+  ],
+  "url": "https://sipakeri.tvri.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/sipakeri.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "sapabansos-jatim",
+  "title": "Sapa Bansos (Next Generation) Dinsos Jawa Timur",
+  "client": "Dinas Sosial Provinsi Jawa Timur",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 10",
+   "PHP 8.1",
+   "MySQL",
+   "Blade"
+  ],
+  "year": "2025–2026",
+  "role": "Pengembang / konsultan teknis",
+  "summary": "Sistem manajemen penyaluran bantuan sosial provinsi: modul keluarga penerima (upload, verifikasi, pemutakhiran, penyaluran), validator kabupaten, edit data warga PKH+, serta layanan publik di landing termasuk survei kepuasan dan text-to-speech.",
+  "highlights": [
+   "Alur KE: upload, verifikasi, pemutakhiran, penyaluran, plus validator per kecamatan ampuan",
+   "Pop-up Survei Kepuasan SPBE di landing dan opsi text-to-speech",
+   "Penguncian edit saat tahap penyaluran berjalan"
+  ],
+  "url": "https://sapabansos.dinsos.jatimprov.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/sapabansos.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "sistem-timbangan-terintegrasi",
+  "title": "Sistem Timbangan Terintegrasi (OCR + RFID)",
+  "client": "Perusahaan tambang dan crusher",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel",
+   "Vue 3",
+   "Inertia.js",
+   "MySQL",
+   "Python OCR service",
+   "Raspberry Pi RFID"
+  ],
+  "year": "2025–2026",
+  "role": "Perancang dan pengembang",
+  "summary": "Pengganti sistem timbangan jembatan yang membaca berat dari display indikator lewat kamera CCTV (OCR), tanpa bergantung koneksi serial RS232. Terdiri dari aplikasi web, layanan OCR, jembatan perangkat keras, dan pembaca RFID pada Raspberry Pi.",
+  "highlights": [
+   "Pembacaan berat otomatis via OCR dari kamera, dengan bukti gambar display tersimpan",
+   "Alur transaksi PENDING, BRUTO_DONE, COMPLETED, CANCELLED dengan tipe IN/OUT",
+   "Komponen: backend, ocr-service, hardware-bridge, scale-service, raspberry-pi-rfid"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/sistem-timbangan-terintegrasi.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "timbang-tambang-dashboard",
+  "title": "Timbang Tambang — dasbor HQ multi-tenant",
+  "client": "Perusahaan tambang dan crusher",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel",
+   "Vue 3",
+   "Inertia.js",
+   "PostgreSQL 16",
+   "Redis",
+   "ECharts",
+   "Docker Compose"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Dasbor kantor pusat untuk data timbangan jembatan dari lokasi tambang yang hanya bisa mengirim (push) lewat HTTPS: ingest API, master data, laporan penjualan dengan harga dan pendapatan otomatis, peringatan email/Telegram, dan RBAC enam peran.",
+  "highlights": [
+   "Dashboard live dengan auto-refresh 30 detik dan laporan ekspor XLSX/PDF",
+   "RBAC 6 peran (SuperAdmin, TenantAdmin, Operator, AdminPenjualan, Manajemen, Auditor) dan audit log",
+   "Tes E2E 11/11 lulus (Playwright), menurut laporan sistem 9 Mei 2026"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/timbang-tambang-dashboard.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "cbt-pusbang-laut",
+  "title": "CBT Pusbang Laut (Computer Based Test)",
+  "client": "PPSDM Perhubungan Laut, Kemenhub",
+  "category": "aplikasi",
+  "stack": [
+   "Vue 3",
+   "Vite 3",
+   "Pinia",
+   "Axios",
+   "Docker",
+   "Rancher"
+  ],
+  "year": "2022–2025",
+  "role": "Frontend developer",
+  "summary": "Frontend ujian berbasis komputer untuk diklat, dengan dasbor terpisah untuk administrator, panitia, instruktur, dan peserta (termasuk jalur LSP dan non-PNBP), terhubung ke API SIMPEL dan tersedia lewat aplikasi Android.",
+  "highlights": [
+   "4 peran utama plus dasbor LSP dan Non-PNBP",
+   "Pipeline Rancher: build image Docker lalu deploy YAML",
+   "Tombol unduh APK dan templat soal esai/pilihan ganda"
+  ],
+  "url": "https://cbt.bpsdm.kemenhub.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/cbt-bpsdm.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "spmb-bojonegoro",
+  "title": "SPMB Online Kabupaten Bojonegoro",
+  "client": "Dinas Pendidikan Kabupaten Bojonegoro",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 9",
+   "PHP 8",
+   "MySQL",
+   "Docker",
+   "Firebase",
+   "Playwright"
+  ],
+  "year": "2023–2025",
+  "role": "Lead engineer",
+  "summary": "Portal seleksi penerimaan murid baru SMP dengan jalur domisili, afirmasi, prestasi, dan mutasi, mencakup pendaftaran, unggah dokumen, seleksi dengan penguncian baris, pengumuman, dan SK penetapan.",
+  "highlights": [
+   "4 jalur pendaftaran dengan jadwal dan pagu per jalur",
+   "Seleksi anti race condition (transaksi + lockForUpdate) dan log seleksi",
+   "31 halaman diuji end-to-end dengan Playwright (laporan 7 Januari 2026)"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/spmb-bojonegoro.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "simkeu-poltekpel-cicilan-va",
+  "title": "Cicilan SPP, rekonsiliasi VA, dan Feeder PDDikti",
+  "client": "Politeknik Pelayaran Surabaya",
+  "category": "aplikasi",
+  "stack": [
+   "PHP",
+   "MySQL/MariaDB",
+   "VA BTN",
+   "Feeder PDDikti"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Pekerjaan pada SIAKAD dan SIMKEU Poltekpel Surabaya: perbaikan alur pembayaran virtual account, penerapan cicilan SPP pada level tagihan, rekonsiliasi pembayaran RPL, dan sinkronisasi data ke Feeder PDDikti.",
+  "highlights": [
+   "Cicilan SPP: tagihan dipecah (bukan VA) setelah analisis VA closed-amount, 16 Oktober 2026",
+   "Deduplikasi kelas Feeder PDDikti: 768 menjadi 0",
+   "Panduan cicilan untuk kasir dan laporan rekonsiliasi RPL"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "esdm-hr-system",
+  "title": "E-SDM sistem kepegawaian dan presensi",
+  "client": "Instansi pemerintah",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 8",
+   "PHP 7.4",
+   "PostgreSQL"
+  ],
+  "year": "2022–2026",
+  "role": "Developer",
+  "summary": "Sistem SDM dengan presensi, justifikasi ketidakhadiran, SKP, dan dasbor kehadiran; update 2026 menyesuaikan kebijakan keterlambatan, kuota justifikasi, impor presensi massal, dan redesain sidebar serta dasbor.",
+  "highlights": [
+   "Laporan pengembangan 1 April 2026 memuat 9 perubahan fitur",
+   "Impor presensi massal dan dasbor kehadiran langsung (April 2026)"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "mice-inventaris",
+  "title": "MICE — inventaris dan layanan MICE",
+  "client": "Kementerian Pariwisata RI",
+  "category": "aplikasi",
+  "stack": [
+   "Vue 3",
+   "Vuex 4",
+   "Vue CLI",
+   "Docker"
+  ],
+  "year": "2022–2026",
+  "role": "Kontributor",
+  "summary": "Aplikasi frontend Vue untuk inventaris dan layanan MICE; menjadi acuan perilaku saat modul inventaris dibangun ulang di Event by Indonesia.",
+  "highlights": [],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "oasys-erp",
+  "title": "OASYS: ERP Order-to-Cash kontraktor telekomunikasi",
+  "client": "Kontraktor jasa telekomunikasi (klien PT Digital Mahadata Prima)",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 13",
+   "PHP 8.4",
+   "Inertia 3",
+   "React 19",
+   "TypeScript",
+   "Tailwind 4",
+   "PostgreSQL"
+  ],
+  "year": "2026",
+  "role": "Lead proyek",
+  "summary": "ERP alur pekerjaan dari SPK/PO sampai tagihan lunas untuk kontraktor instalasi, survey, aktivasi, dan maintenance, dengan satu mesin workflow dan empat template alur (dua partner reguler, recurring, project).",
+  "highlights": [
+   "Satu pipeline work_order dengan flow_template, bukan percabangan per partner",
+   "Milestone M1–M3 selesai di main; M4 dalam perencanaan",
+   "808 commit dalam Sept 2026 (git 2026-09-05 s.d. 2026-09-30)"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "siakad-politeknik-penerbangan",
+  "title": "SIAKAD dan layanan keuangan politeknik penerbangan",
+  "client": "Politeknik penerbangan negeri",
+  "category": "aplikasi",
+  "stack": [
+   "PHP",
+   "MySQL",
+   "Docker",
+   "BNI VA API",
+   "Cron"
+  ],
+  "year": "2026",
+  "role": "Lead engineer",
+  "summary": "Perawatan dan penambahan fitur SIAKAD: audit perubahan nilai, rekonsiliasi otomatis virtual account BNI, portal orang tua, layanan surat keterangan aktif (SKET) dengan kuisioner, dan penomoran ulang NIT.",
+  "highlights": [
+   "Tabel + trigger audit perubahan nilai dipasang 23 Juli 2026",
+   "Rekonsiliasi VA BNI: cron inquiry tiap 10 menit dengan watchdog nginx dan alert email",
+   "Penomoran ulang NIT angkatan 2026 selesai 4 Oktober 2026"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "siraja-espt",
+  "title": "SIRAJA / ESPT sistem persuratan elektronik",
+  "client": "PPSDM Perhubungan Laut, Kemenhub",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 5.5",
+   "PHP 7.4",
+   "Vue 2",
+   "REST API"
+  ],
+  "year": "2019–2026",
+  "role": null,
+  "summary": "Aplikasi persuratan internal berbasis workflow (surat tugas, disposisi) dengan SPA Vue 2. Pada 2026 dipelihara: format surat tugas, nomor surat, lampiran daftar nama, serta audit arsitektur dan keamanan.",
+  "highlights": [
+   "Format surat tugas sesuai MoM Pusbang 9 Juli 2026 (nomor, tembusan, pangkat/gol, lampiran)",
+   "SPA berisi 63 komponen Vue 2",
+   "Telah dianalisis untuk rencana migrasi framework dari Laravel 5.5"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "e-ticketing-it",
+  "title": "E-Ticketing helpdesk IT",
+  "client": "Internal",
+  "category": "aplikasi",
+  "stack": [
+   "Laravel 8",
+   "MySQL",
+   "Blade"
+  ],
+  "year": "2025",
+  "role": null,
+  "summary": "Aplikasi tiket bantuan TI dengan kategori, prioritas, departemen, tenant, VLAN, penanggung jawab (PIC), lampiran tindakan, riwayat, chat, dan laporan cetak.",
+  "highlights": [
+   "Entitas tenant, sub-tenant, VLAN, dan PIC ditambahkan 20–22 Januari 2025",
+   "Modul chat, riwayat, dan laporan"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "ppid-tps-surabaya",
+  "title": "Sistem Permohonan Informasi Publik (PPID) TPS",
+  "client": "PT Terminal Petikemas Surabaya (Pelindo)",
+  "category": "aplikasi",
+  "stack": [
+   "React 18",
+   "Vite",
+   "Node.js",
+   "Express",
+   "MySQL",
+   "Docker",
+   "Verifikasi OTP"
+  ],
+  "year": "2025",
+  "role": null,
+  "summary": "Aplikasi permohonan informasi publik untuk TPS Surabaya dengan verifikasi OTP, formulir interaktif, dan dasbor admin; berjalan di Docker dan dipublikasikan di bawah domain situs TPS lewat reverse proxy.",
+  "highlights": [
+   "Verifikasi OTP email untuk pengajuan",
+   "Frontend React, API Express dengan rate limit dan validasi input",
+   "Dilaporkan berstatus Production pada laporan deployment 2 Desember 2025"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "awwwards-atelier-demo",
+  "title": "Atelier — demo situs bergaya Awwwards",
+  "client": "Eksplorasi pribadi",
+  "category": "web",
+  "stack": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "Fraunces + Space Grotesk"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Satu halaman demo studio desain fiktif 'atelier.' untuk bereksperimen dengan tipografi editorial dan animasi gerak ala Awwwards.",
+  "highlights": [],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/awwwards-atelier-demo.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "jdih-tvri",
+  "title": "JDIH TVRI — portal dokumentasi hukum",
+  "client": "LPP TVRI",
+  "category": "web",
+  "stack": [
+   "Laravel 12",
+   "Filament 3",
+   "Livewire",
+   "Tailwind CSS 4",
+   "MySQL 8",
+   "FrankenPHP/Docker"
+  ],
+  "year": "2025–2026",
+  "role": null,
+  "summary": "Pembangunan ulang portal Jaringan Dokumentasi dan Informasi Hukum TVRI dari Laravel 8 + Voyager ke Laravel 12 + Filament, dengan tampilan baru, mode gelap/terang, pencarian global, chatbot, dan integrasi SSO serta API JDIHN.",
+  "highlights": [
+   "11 model, 8 resource Filament, lebih dari 21 rute publik dipertahankan demi kesinambungan SEO",
+   "Integrasi SSO Super App dan API JDIHN (/api/integrasi)",
+   "Fitur server: chatbot, pencarian global, aksesibilitas, kompresi PDF"
+  ],
+  "url": "https://jdih.tvri.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/jdih-tvri.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "ppid-tvri",
+  "title": "PPID TVRI — portal informasi publik",
+  "client": "LPP TVRI",
+  "category": "web",
+  "stack": [
+   "Laravel 12",
+   "Vue 3",
+   "Inertia.js 2",
+   "TypeScript",
+   "Tailwind CSS 4",
+   "Tiptap",
+   "MySQL 8"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Penulisan ulang portal PPID TVRI dari Laravel + Voyager ke Laravel 12, Vue 3 dan Inertia: layanan informasi publik berjenjang, permohonan informasi, pengajuan keberatan, registrasi kunjungan, berita, dan panel admin kustom.",
+  "highlights": [
+   "Alur permohonan informasi, keberatan, dan kunjungan dengan manajemen status di admin",
+   "Hierarki Layanan, Kategori, Dokumen Layanan dan Satker; editor teks Tiptap",
+   "Skema database ppiddb dan data lama dipertahankan"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/ppid-tvri.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "bbgtk-jatim-portal",
+  "title": "Portal BBGTK Jawa Timur",
+  "client": "BBGTK Provinsi Jawa Timur, Kemendikdasmen",
+  "category": "web",
+  "stack": [
+   "Laravel 9",
+   "Inertia.js",
+   "Vue 3",
+   "MySQL",
+   "Docker"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Company profile dan CMS untuk balai guru dan tenaga kependidikan: berita, program prioritas, layanan publik, galeri kegiatan, agenda, dan struktur organisasi dengan hak akses berbasis peran.",
+  "highlights": [
+   "CMS dengan sekitar 37 model dan pola repository",
+   "Perbaikan 10 isu produksi, panel status deploy, dan migrasi indeks performa (Mei 2026)",
+   "Verifikasi tiap rilis dengan Playwright ke domain publik"
+  ],
+  "url": "https://bbgtkjatim.kemendikdasmen.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/bbgp-jatim.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "ppsdml-portal",
+  "title": "Portal PPSDM Perhubungan Laut (PPSDML)",
+  "client": "PPSDM Perhubungan Laut, Kemenhub",
+  "category": "web",
+  "stack": [
+   "Laravel 10",
+   "PHP 8.3",
+   "Blade",
+   "Bootstrap",
+   "Kubernetes",
+   "NFS"
+  ],
+  "year": "2024–2026",
+  "role": "Lead engineer",
+  "summary": "Portal publik dan CMS PPSDM Perhubungan Laut: berita, pengumuman, PPID, profil UPT dan lembaga binaan, LSP, jadwal dan tarif diklat. Pemeliharaan 2026 menambah alur editor-approval, navbar dan halaman dinamis, serta sinkronisasi siaran pers.",
+  "highlights": [
+   "Peran Editor dengan workflow persetujuan berita dan pengumuman; 250 berita lama di-backfill approved",
+   "Navbar dinamis (CRUD + drag reorder) dan pembuat halaman /halaman/{slug}",
+   "Sinkronisasi siaran pers berkala (CronJob k8s, tiap jam) dengan antrean persetujuan admin"
+  ],
+  "url": "https://ppsdml.bpsdm.kemenhub.go.id",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/ppsdml-portal.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "carey-heritage-museum",
+  "title": "Proposal Situs Museum Warisan Carey (konsep 3D)",
+  "client": "Pengelola museum warisan (proposal)",
+  "category": "web",
+  "stack": [
+   "HTML/CSS/JavaScript",
+   "Three.js",
+   "Mockup web statis"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Paket proposal dari Digital Mahadata Prima untuk situs museum warisan digital: pendekatan teknis, jadwal 12 minggu, opsi biaya tiga tingkat, serta mockup visual dan landing page peta denah 3D interaktif.",
+  "highlights": [
+   "Paket 12 dokumen: surat pengantar, ringkasan eksekutif, pendekatan teknis 15 halaman, Gantt, profil dan portofolio, rincian biaya, memorandum 38 pertanyaan klarifikasi",
+   "Rencana 12 minggu dengan 4 gerbang keputusan",
+   "Mockup landing 'Step inside Carey' dengan peta denah 3D delapan galeri"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/carey-heritage-museum.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "barber-booking-website",
+  "title": "Situs barbershop dengan booking dan pembayaran DP",
+  "client": "Usaha barbershop",
+  "category": "web",
+  "stack": [
+   "PHP 8",
+   "MySQL",
+   "JavaScript",
+   "PHPMailer",
+   "Chart.js",
+   "Midtrans (dokumen)"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Situs barbershop dinamis dengan form booking, pembayaran DP 50% dengan verifikasi bukti, panel admin (booking, layanan, tim, galeri, testimoni, keuangan), dan notifikasi email.",
+  "highlights": [
+   "Alur booking, DP, verifikasi pembayaran, dan pelunasan",
+   "Panel admin dengan dasbor pendapatan",
+   "Dokumen alur Midtrans dan DFD disiapkan"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "tvri-super-app-portal",
+  "title": "Website resmi TVRI",
+  "client": "LPP TVRI",
+  "category": "web",
+  "stack": [
+   "Laravel 11",
+   "Vue 3",
+   "Inertia.js",
+   "TypeScript",
+   "Tailwind CSS",
+   "MySQL",
+   "PWA"
+  ],
+  "year": "2025–2026",
+  "role": "Lead developer",
+  "summary": "Refactor situs resmi tvri.go.id dari CodeIgniter 3 ke Laravel 11 + Vue 3 + Inertia: beranda dengan slider berita, majalah, stasiun daerah, mode gelap/terang, PWA, SSO dengan Super App, dan editor konten.",
+  "highlights": [
+   "Periode refactor 20-31 Desember 2025 (laporan refactoring bertanggal 5 Januari 2026)",
+   "Fitur: mode gelap/terang, PWA, SSO, fitur AI untuk produktivitas konten, stasiun daerah dengan admin mandiri",
+   "Berjalan di Docker (app, queue, scheduler) pada server produksi TVRI"
+  ],
+  "url": "https://tvri.go.id",
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "sipakdik-pemantauan-diklat",
+  "title": "SIPAKDIK — konsep pemantauan diklat kepelautan",
+  "client": "Kertas konsep dan prototipe (usulan)",
+  "category": "ai",
+  "stack": [
+   "Open-source stack",
+   "Video analytics",
+   "Dashboard HTML"
+  ],
+  "year": "2026",
+  "role": "Arsitek solusi",
+  "summary": "Kertas konsep pra-tender dan prototipe dasbor untuk pengawasan visual penyelenggaraan diklat kepelautan nasional, membandingkan opsi build sendiri versus vendor komersial dengan prinsip kedaulatan digital.",
+  "highlights": [
+   "Kertas konsep Mei 2026 disertai prototipe dasbor berdata fiktif",
+   "Rencana bertahap dari pilot tiga lembaga hingga rollout nasional",
+   "Analisis TCO build vs vendor dengan break-even tahun kedua"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/sipakdik.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "comfyui-video-sinematik",
+  "title": "Pipeline video sinematik ComfyUI + Wan 2.2",
+  "client": "Eksperimen internal",
+  "category": "ai",
+  "stack": [
+   "ComfyUI",
+   "Wan 2.2 14B",
+   "LoRA lightx2v",
+   "RIFE",
+   "RealESRGAN",
+   "NVIDIA L40S",
+   "systemd",
+   "nginx"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Instalasi ComfyUI di server GPU bersama untuk membuat video text-to-video dan image-to-video bergaya sinematik, dengan empat workflow tersimpan (draf dan final).",
+  "highlights": [
+   "Wan 2.2 14B fp8 dengan LoRA 4-step, interpolasi frame RIFE, upscale RealESRGAN x2",
+   "Draf 720p 81 frame sekitar 3 sampai 3,5 menit pada satu GPU L40S"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "email-security-gateway-hardening",
+  "title": "Email security gateway: hardening dan respons kampanye",
+  "client": "Dirahasiakan",
+  "category": "security",
+  "stack": [
+   "Cisco Secure Email Gateway (AsyncOS)",
+   "SSH",
+   "shell",
+   "launchd"
+  ],
+  "year": "2026",
+  "role": "IT security analyst",
+  "summary": "Investigasi kampanye email berbahaya dan phishing pada appliance email security, hardening darurat, validasi efektivitas, dan mitigasi akar masalah, lengkap dengan runbook dan laporan insiden.",
+  "highlights": [
+   "Hardening darurat Phase A+B+C dieksekusi ±46 menit tanpa gangguan aliran email",
+   "Rangkaian laporan: insiden hari 1 dan 2, patch/hardening, validasi 24 jam, mitigasi timeout anti-spam",
+   "Skrip pemantau kampanye berbasis launchd dan runbook pola perintah AsyncOS"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "endpoint-protection-trend-micro-vision-one",
+  "title": "Endpoint protection Trend Micro Vision One",
+  "client": "Operator terminal petikemas",
+  "category": "security",
+  "stack": [
+   "Trend Micro Vision One",
+   "Endpoint Basecamp",
+   "Server & Workload Protection",
+   "PowerShell",
+   "GPO",
+   "Python",
+   "Elasticsearch",
+   "Grafana"
+  ],
+  "year": "2026",
+  "role": "Project manager dan engineer",
+  "summary": "Migrasi endpoint dari antivirus lama ke Trend Micro Vision One dengan skrip PowerShell bertahap dan GPO, dilanjutkan operasi, dasbor antimalware, dan laporan bulanan.",
+  "highlights": [
+   "Target 455 endpoint (400 terhubung AD, 55 luring) plus server; skrip Stage 1 punya mode Local, Fleet, dan Cleanup dengan notifikasi Telegram",
+   "15 dokumen deliverable kontrak (perencanaan, asesmen, pilot, UAT, as-built, alih pengetahuan) dan 16 skenario UAT berbukti",
+   "Dasbor antimalware dan cyber risk (collector API -> Elasticsearch -> Grafana) serta laporan bulanan PMCM"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "forensik-log-dan-honeypot",
+  "title": "Forensik log dan honeypot",
+  "client": "Instansi pemerintah dan korporasi (dirahasiakan)",
+  "category": "security",
+  "stack": [
+   "NGINX logs",
+   "Elasticsearch",
+   "honeypot",
+   "MITRE ATT&CK",
+   "Python"
+  ],
+  "year": "2026",
+  "role": "Analis forensik dan penyusun laporan",
+  "summary": "Analisis forensik log atas dugaan kebocoran data, pencatatan aktivitas serangan lewat honeypot, dan laporan respons insiden pemindaian web dengan pemetaan MITRE ATT&CK.",
+  "highlights": [
+   "Analisis ±694 ribu request lintas dua node (8 Jun sampai 14 Okt 2026) dengan pengujian hipotesis sistematis",
+   "Honeypot merekam aktivitas serangan dua hari; seluruhnya dimitigasi tanpa downtime",
+   "Laporan respons insiden pemindaian web dengan pemetaan MITRE ATT&CK"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "managed-service-nginx-waf-bulanan",
+  "title": "Managed service NGINX Plus & WAF bulanan",
+  "client": "Operator terminal petikemas",
+  "category": "security",
+  "stack": [
+   "NGINX Plus",
+   "NGINX App Protect",
+   "Pacemaker",
+   "csync2",
+   "Logstash",
+   "Grafana"
+  ],
+  "year": "2026",
+  "role": "Project manager dan engineer",
+  "summary": "Layanan terkelola cluster NGINX Plus dan WAF aktif-pasif: laporan bulanan, upgrade versi, pemasangan lisensi, serta aktivasi signature WAF untuk kerentanan PHP kritis.",
+  "highlights": [
+   "Laporan bulanan managed service Juli, Agustus, dan September 2026",
+   "Sinkronisasi konfigurasi dua arah antar node (csync2, timer 60 detik)",
+   "Aktivasi signature WAF PHP2Shell (CVE-2026-109618/109619) dan upgrade cluster ke R37.2 pada 28 Okt 2026"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "respons-insiden-forensik-router-hotspot",
+  "title": "Respons insiden dan forensik router gateway hotspot",
+  "client": "Dirahasiakan",
+  "category": "security",
+  "stack": [
+   "MikroTik RouterOS",
+   "SSH",
+   "forensik jaringan",
+   "firewall"
+  ],
+  "year": "2026",
+  "role": "Penyusun laporan forensik",
+  "summary": "Investigasi router gateway hotspot yang disalahgunakan, containment berbasis artefak perangkat, pembersihan akses tidak sah, dan rekomendasi hardening.",
+  "highlights": [
+   "Laporan forensik empat halaman berbasis artefak yang terekam di router",
+   "Bukti diekspor ke penyimpanan perangkat sebelum pembersihan",
+   "Rekomendasi: logging ke penyimpanan permanen atau syslog jarak jauh dan pembatasan akses manajemen"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "respons-insiden-forensik-server-email",
+  "title": "Respons insiden dan forensik server email",
+  "client": "Dirahasiakan",
+  "category": "security",
+  "stack": [
+   "Server email Linux",
+   "Mail gateway",
+   "ufw",
+   "fail2ban",
+   "Forensik Linux",
+   "DNSBL"
+  ],
+  "year": "2026",
+  "role": "Penanggap insiden",
+  "summary": "Containment dan pembersihan server email yang dikompromi, pengumpulan bukti dan daftar IOC, hardening akses, serta penanganan dampak reputasi pengiriman email di relay.",
+  "highlights": [
+   "Load server turun dari 19,69 ke 0,57 setelah containment",
+   "Paket bukti forensik (±13 MB) dan daftar IOC terdokumentasi",
+   "Hardening: SSH hanya kunci, fail2ban dengan tiga jail, blokir lewat ufw"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "respons-insiden-forensik-server-virtualisasi",
+  "title": "Respons insiden dan forensik server virtualisasi",
+  "client": "Dirahasiakan",
+  "category": "security",
+  "stack": [
+   "Proxmox VE",
+   "forensik Linux",
+   "analisis memori/proses",
+   "pengumpulan bukti volatil"
+  ],
+  "year": "2026",
+  "role": "Penanggap insiden dan penyusun laporan forensik",
+  "summary": "Penanganan kompromi pada server virtualisasi: pengumpulan bukti volatil, analisis perangkat lunak berbahaya, containment, rotasi kredensial, dan rekomendasi pemulihan.",
+  "highlights": [
+   "Laporan forensik dengan kronologi dan status penanganan",
+   "Deteksi proses tersembunyi dengan membandingkan data kernel dan keluaran perintah sistem",
+   "Bukti dipaketkan sebelum pembersihan; kredensial dirotasi dan jalur komunikasi pelaku diblokir"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "uji-penetrasi-black-box-aplikasi-web",
+  "title": "Uji penetrasi black-box aplikasi web layanan publik",
+  "client": "Dirahasiakan",
+  "category": "security",
+  "stack": [
+   "PTES",
+   "OWASP Top 10 (2021)",
+   "CVSS v3.1",
+   "cURL"
+  ],
+  "year": "2026",
+  "role": "Penetration tester",
+  "summary": "Pengujian black-box aplikasi web non-destruktif dengan laporan temuan terverifikasi, penilaian CVSS, dan rekomendasi perbaikan.",
+  "highlights": [
+   "Metodologi PTES adaptif, OWASP Top 10 (2021), dan CVSS v3.1",
+   "±700 request non-destruktif dengan laju di bawah 20 req/s",
+   "Seluruh temuan direproduksi minimal 3 kali; klaim yang gagal diverifikasi ulang dibatalkan dari laporan"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "validasi-waf-dan-remediasi-vapt",
+  "title": "Validasi WAF dan remediasi temuan VAPT",
+  "client": "Operator terminal petikemas",
+  "category": "security",
+  "stack": [
+   "NGINX App Protect",
+   "OWASP Top 10",
+   "Playwright",
+   "cURL",
+   "Grafana"
+  ],
+  "year": "2026",
+  "role": "Engineer",
+  "summary": "Pengujian black-box terhadap WAF setelah upgrade (OWASP Top 10 dan PoC CVE publik) serta penyelesaian temuan VAPT pada infrastruktur WAF dengan bukti pengujian ulang.",
+  "highlights": [
+   "15 test case (OWASP Top 10 dan CVE publik) seluruhnya diblokir WAF; CVE-2026-42945 tidak dapat dieksploitasi pada versi ter-patch",
+   "8 temuan VAPT pada infrastruktur WAF diselesaikan seluruhnya",
+   "Bukti tiap test case berupa screenshot browser otomatis (Playwright)"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "waf-nginx-perusahaan-jasa-kepelabuhanan",
+  "title": "WAF NGINX App Protect dengan forensik triwulanan",
+  "client": "Perusahaan jasa kepelabuhanan",
+  "category": "security",
+  "stack": [
+   "NGINX Plus R36",
+   "NGINX App Protect",
+   "ELK",
+   "Grafana",
+   "Logstash"
+  ],
+  "year": "2026",
+  "role": "Lead auditor",
+  "summary": "Pemasangan dan tuning WAF untuk empat domain (situs korporat, aplikasi SDM, middleware API, ujian berbasis komputer) disertai laporan forensik WAF tiap triwulan dan tindak lanjut hardening.",
+  "highlights": [
+   "Policy: 28 URL terlarang dan 19 signature set mode block+alarm",
+   "Laporan forensik WAF Q1, Q2, dan Q3 2026; Q3 menganalisis 4.276.011 request",
+   "10 dari 12 tindakan mitigasi rekomendasi Q2 selesai dan terbukti lewat uji/log (per 15 Okt 2026)"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "secure-web-gateway-open-source",
+  "title": "Secure Web Gateway open-source",
+  "client": "Lembaga pendidikan kedinasan (proposal dan POC)",
+  "category": "network",
+  "stack": [
+   "Squid",
+   "Suricata",
+   "nDPI",
+   "ufdbGuard",
+   "ClamAV",
+   "Grafana",
+   "Loki",
+   "Wazuh",
+   "Ansible",
+   "Laravel"
+  ],
+  "year": "2026",
+  "role": "Arsitek solusi",
+  "summary": "Rancangan dan POC secure web gateway berbasis open-source sebagai alternatif perangkat komersial, dengan inspeksi TLS selektif, filter kategori URL, IDS, application control, dan Policy Console web dengan kontrol peran.",
+  "highlights": [
+   "Mode inspeksi default SNI-only dengan daftar bypass domain perbankan/pemerintah",
+   "Policy Console dengan RBAC 4 peran",
+   "Paket proposal, dokumentasi pembangunan, dan komparasi infrastruktur terhadap FortiGate"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/secure-web-gateway.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "cluster-nginx-plus-ha-sinkronisasi-upgrade",
+  "title": "Cluster NGINX Plus HA dan upgrade tanpa downtime",
+  "client": "Operator terminal petikemas",
+  "category": "network",
+  "stack": [
+   "NGINX Plus",
+   "Pacemaker/Corosync",
+   "VIP",
+   "inotify",
+   "rsync",
+   "csync2",
+   "systemd"
+  ],
+  "year": "2026",
+  "role": "Perancang dan pelaksana",
+  "summary": "Perancangan cluster load balancer aktif-siaga dengan Virtual IP, sinkronisasi otomatis konfigurasi ke node siaga, dan prosedur upgrade bergulir NGINX Plus beserta komponen App Protect.",
+  "highlights": [
+   "Sinkronisasi satu arah active ke standby: inotifywait, debounce 3 detik, rsync, lalu nginx -t di node siaga",
+   "Dipasang sebagai layanan systemd di kedua node; node siaga diverifikasi tidak menimpa node aktif",
+   "Signature, engine, dan plugin App Protect di-upgrade serempak agar nginx -t tetap lolos"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "vpn-wireguard-akses-administrasi",
+  "title": "VPN WireGuard untuk akses administrasi jarak jauh",
+  "client": "Tim operasional",
+  "category": "network",
+  "stack": [
+   "WireGuard",
+   "QR code"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Penyediaan akses VPN WireGuard untuk tim: profil klien per perangkat beserta kode QR untuk ponsel dan laptop.",
+  "highlights": [
+   "Tujuh profil klien WireGuard (laptop dan ponsel) dengan kode QR",
+   "PersistentKeepalive 25 detik agar tunnel tetap hidup di belakang NAT"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "halaman-error-nginx-kustom",
+  "title": "Halaman error NGINX kustom dengan mini game",
+  "client": "Penyedia hosting aplikasi pemerintah dan pendidikan",
+  "category": "devops",
+  "stack": [
+   "NGINX",
+   "HTML5",
+   "CSS",
+   "JavaScript",
+   "Python",
+   "shell"
+  ],
+  "year": "2026",
+  "role": "Perancang dan pengembang",
+  "summary": "Lima halaman error (404, 500, 502, 503, 504) mandiri bergaya ruang angkasa, dibangkitkan dari satu templat dan dipasang lewat snippet NGINX.",
+  "highlights": [
+   "Setiap halaman satu berkas HTML mandiri (±20 KB) tanpa dependensi eksternal",
+   "Generator Python dari templat 502, skrip deploy, dan snippet NGINX dengan CSP ketat serta location internal",
+   "Mini game 'Packet Rescue' dan hitung mundur cek ulang otomatis saat menunggu"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/halaman-error-nginx-kustom.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "perencanaan-migrasi-cloud-ke-on-premise",
+  "title": "Perencanaan migrasi cloud ke on-premise",
+  "client": "Politeknik kesehatan negeri",
+  "category": "devops",
+  "stack": [
+   "Linux",
+   "Moodle",
+   "CodeIgniter",
+   "Laravel",
+   "Kurva S"
+  ],
+  "year": "2026",
+  "role": "Konsultan / arsitek infrastruktur",
+  "summary": "Inventarisasi terverifikasi seluruh server dan aplikasi kampus untuk migrasi dari cloud ke on-premise, lengkap dengan penilaian kesulitan per aplikasi, sizing server, dan kurva S pelaksanaan.",
+  "highlights": [
+   "176 aplikasi aktif terverifikasi dari 11 server (daftar awal 64 aplikasi)",
+   "Estimasi ±16 minggu dalam 6 gelombang"
+  ],
+  "url": null,
+  "media": {
+   "type": "image",
+   "src": "assets/projects/migrasi-polkesma.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "ejournal-jki",
+  "title": "e-Journal JKI — migrasi OJS dan pengamanan",
+  "client": "Kementerian Pariwisata RI — Jurnal Kepariwisataan Indonesia",
+  "category": "devops",
+  "stack": [
+   "OJS 3.5",
+   "PHP 8.2",
+   "MySQL 8",
+   "NGINX Plus + App Protect WAF",
+   "Docker Compose",
+   "Plugin OJS kustom"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Peningkatan platform e-journal JKI: upgrade bertahap OJS 3.3 ke 3.5, stack baru berbasis Docker di balik NGINX Plus WAF, pertahanan unggahan berlapis, plugin OJS kustom, dan paparan 'Mengenal JKI'.",
+  "highlights": [
+   "Uji WAF 12 dari 12 lulus; Googlebot asli lolos dan yang palsu ditolak 403 (SUMBER.md paparan, 20 Nov 2026)",
+   "141 artikel terbit di 17 nomor terbitan; 143 DOI terdaftar di Crossref",
+   "Plugin kustom: jkiUploadGuard, jkiRoleAssign, jkiRegisterHelp, jkiAffiliationCheck"
+  ],
+  "url": "https://ejournal.kemenpar.go.id/index.php/jki",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/ejournal-jki.jpg"
+  },
+  "featured": false
+ },
+ {
+  "slug": "infrastruktur-gpu-platform-ocr",
+  "title": "Infrastruktur GPU untuk platform OCR di Kubernetes",
+  "client": "Internal PT Digital Mahadata Prima",
+  "category": "devops",
+  "stack": [
+   "Kubernetes",
+   "KubeVirt",
+   "NVIDIA L40S",
+   "vLLM",
+   "Docker Compose",
+   "Ubuntu 22.04",
+   "kubectl"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "VM KubeVirt dengan GPU passthrough di cloud Kubernetes sebagai server platform OCR PrimaDoc: penentuan ukuran CPU/RAM/GPU, resize disk online, dan jalur akses aman lewat kubectl.",
+  "highlights": [
+   "Dua GPU L40S 46 GB, satu GPU utuh per layanan berat tanpa NCCL",
+   "Disk root diperbesar online sampai 800 Gi dengan growpart dan resize2fs tanpa restart",
+   "Akses SSH dialihkan dari IP publik ke relay socat di dalam cluster"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "observabilitas-waf-elk-grafana-alerting",
+  "title": "Observabilitas WAF: ELK, Grafana, dan alerting",
+  "client": "Operator terminal petikemas",
+  "category": "devops",
+  "stack": [
+   "Elasticsearch",
+   "Logstash",
+   "Grafana",
+   "NGINX Plus API",
+   "Docker",
+   "systemd",
+   "Telegram Bot API"
+  ],
+  "year": "2026",
+  "role": "Perancang dan pelaksana",
+  "summary": "Pipeline log WAF ke Elasticsearch, dasbor Grafana untuk SOC dan status upstream, serta notifikasi otomatis (email dan Telegram) untuk gangguan VIP dan lonjakan HTTP 500.",
+  "highlights": [
+   "Dasbor SOC Grafana delapan bagian dan dasbor status 78 upstream dari API NGINX Plus",
+   "Notifikasi email VIP down/pulih dengan jalur cadangan dan state-machine anti-spam",
+   "Alert Telegram HTTP 500 dengan batas satu pesan per endpoint per 60 detik, template systemd per domain"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "pipeline-laporan-pemakaian-server-bulanan",
+  "title": "Pipeline laporan pemakaian server bulanan",
+  "client": "Perusahaan jasa kepelabuhanan",
+  "category": "devops",
+  "stack": [
+   "Telegraf",
+   "InfluxDB 1.x",
+   "Grafana",
+   "Python",
+   "shell",
+   "SSH tunnel"
+  ],
+  "year": "2026",
+  "role": "Perancang dan pengelola layanan",
+  "summary": "Templat laporan bulanan pemakaian server sewa dalam PDF A4 landscape; data ditarik otomatis dari InfluxDB dan log load balancer, sisanya hanya satu berkas JSON per bulan.",
+  "highlights": [
+   "Mencakup tiga server (aplikasi, web, basis data), PDF ±16 halaman bertema gelap",
+   "Angka, grafik, status, dan rekomendasi dihitung otomatis; Telegraf berinterval 10 detik",
+   "Akses InfluxDB publik ditutup dengan firewall; penarikan data lewat SSH tunnel"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "pipeline-sertifikat-tls-zero-downtime",
+  "title": "Pipeline perpanjangan sertifikat TLS zero-downtime",
+  "client": "Penyedia hosting aplikasi pemerintah dan pendidikan",
+  "category": "devops",
+  "stack": [
+   "Let's Encrypt",
+   "certbot",
+   "NGINX",
+   "ACME webroot",
+   "shell"
+  ],
+  "year": "2026",
+  "role": "Perancang dan pelaksana",
+  "summary": "Audit konfigurasi perpanjangan sertifikat Let's Encrypt dan playbook webroot yang memperpanjang tanpa menghentikan NGINX.",
+  "highlights": [
+   "Audit menemukan puluhan konfigurasi renewal rusak (symlink dan authenticator) yang diperbaiki per domain",
+   "Routing berbasis location untuk tantangan ACME menggantikan redirect di tingkat server",
+   "Verifikasi tiap domain dengan certbot renew --dry-run"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "kisah-si-heker-sial",
+  "title": "Kisah Si Heker Sial — laporan honeypot berbentuk komik",
+  "client": "Karya pribadi",
+  "category": "research",
+  "stack": [
+   "HTML",
+   "CSS",
+   "JavaScript"
+  ],
+  "year": "2026",
+  "role": "Penulis dan pengembang",
+  "summary": "Komik web yang merekonstruksi 7 hari aktivitas seorang penyerang di honeypot, lengkap dengan linimasa serangan dan korelasi fingerprint.",
+  "highlights": [
+   "HTML/CSS/JS murni tanpa framework",
+   "Responsif dari desktop sampai ponsel"
+  ],
+  "url": "heker/",
+  "media": {
+   "type": "image",
+   "src": "assets/projects/kisah-si-heker-sial.jpg",
+   "focus": "center"
+  },
+  "featured": false
+ },
+ {
+  "slug": "agus-office",
+  "title": "Agus Office — kantor 3D untuk sesi Claude Code",
+  "client": "Alat pribadi",
+  "category": "research",
+  "stack": [
+   "Node.js",
+   "Three.js",
+   "TypeScript",
+   "Vite"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Visualisasi kantor 3D yang menampilkan sesi Claude Code di Mac, dikelompokkan per proyek, dengan server Node ringan dan tampilan Three.js.",
+  "highlights": [
+   "Pod per kelompok proyek (pods.json)",
+   "Server Node tanpa dependensi runtime; Three.js dan Vite hanya devDependency"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "face-engine-lab",
+  "title": "Face Engine Lab — analisis SDK pengenalan wajah",
+  "client": "Riset internal",
+  "category": "research",
+  "stack": [
+   "Android ARM64",
+   "JNI",
+   "JADX",
+   "Apktool",
+   "Ghidra",
+   "Swift/macOS",
+   "Python"
+  ],
+  "year": "2026",
+  "role": null,
+  "summary": "Riset teknis atas SDK pengenalan wajah Android: analisis statis, pemetaan alur pendaftaran dan pencocokan, lalu aplikasi macOS yang menjalankan SDK native di emulator ARM64 dan rancangan Face Engine API.",
+  "highlights": [
+   "Uji lokal 8 kali perbandingan: median 160,65 ms end to end dengan engine hangat (smoke test, bukan SLA)",
+   "Paket panduan SDK dan rancangan API; server HTTP dan endpoint masih berupa rancangan"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ },
+ {
+  "slug": "riset-cve-nginx-nginx2root",
+  "title": "Riset CVE NGINX: NGINX2Root, Rift, Nginx UI",
+  "client": "Riset mandiri",
+  "category": "research",
+  "stack": [
+   "NGINX Plus",
+   "NGINX App Protect",
+   "HTTP/2",
+   "SCTP"
+  ],
+  "year": "2026",
+  "role": "Peneliti",
+  "summary": "Penilaian keterpaparan dan mitigasi atas kerentanan NGINX yang dipublikasikan, mencakup kajian konfigurasi, uji PoC terkendali, mitigasi sementara, dan rencana upgrade.",
+  "highlights": [
+   "NGINX2Root (CVE-2026-123007 dkk): mitigasi sementara dengan menonaktifkan HTTP/2 dan memblokir modul SCTP hingga patch",
+   "CVE-2026-42945 (NGINX Rift): PoC diuji dan patch diterapkan lewat rolling upgrade",
+   "CVE-2026-27944 (IDOR pada Nginx UI, CVSS 9.8): penilaian kerentanan terdokumentasi"
+  ],
+  "url": null,
+  "media": null,
+  "featured": false
+ }
+]

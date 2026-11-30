@@ -1,35 +1,40 @@
-# Kisah Si Heker Sial
+# Agus Setiawan — Portfolio
 
-> *Honeypot Intelligence Report — disajikan dalam format komik investigasi.*
-> Oleh **masgus**
-
-Komik web yang merekonstruksi 7 hari aktivitas seorang attacker di honeypot — lengkap dengan timeline serangan, korelasi fingerprint (audioFP, GPU, timezone), dan ironi kecil di tiap panel.
+Portfolio dan CV Agus Setiawan, Chief Technology Officer PT Digital Mahadata Prima: aplikasi, web, AI, keamanan, jaringan, DevOps, dan riset.
 
 ## Live
 
 https://agussang.github.io/
 
-## Stack
-
-- HTML/CSS/JS murni — tanpa framework
-- Fonts: Bangers, Comic Neue, JetBrains Mono (Google Fonts)
-- Background OST: cyberpunk electronic dari [archive.org](https://archive.org) (CC license)
-- Responsive: desktop, tablet, iPhone (≥320px)
-
 ## Struktur
 
 ```
-agussang.github.io/
-├── index.html      ← komik utama (panel timeline)
-├── 404.html        ← halaman 404 bertema terminal
-├── favicon.svg     ← (opsional) ikon
-└── README.md
+index.html            # kerangka SPA (router hash: #/, #/karya, #/riset, #/cv)
+css/wwdc.css          # token dan primitif desain
+css/site.css          # tata letak dan efek situs
+js/app.js             # router, tampilan, efek
+js/art.js             # ilustrasi generatif untuk pekerjaan tanpa antarmuka
+data/projects.json    # daftar proyek
+data/profile.json     # profil dan isi CV
+assets/projects/      # satu tangkapan layar atau video per proyek
+assets/cv/            # CV (HTML sumber dan PDF)
+heker/                # komik "Kisah Si Heker Sial"
+meowcraft/            # halaman lama
 ```
 
-## Deploy
+## Menjalankan lokal
 
-Auto-deploy dari branch `main` via GitHub Pages. Edit lokal → `git push` → live ~1 menit.
+HTML/CSS/JS murni, tanpa build. Data dimuat lewat `fetch`, jadi perlu server statis:
 
-## Lisensi
+```bash
+python3 -m http.server 4611
+# buka http://localhost:4611/
+```
 
-Konten © 2026 masgus. Musik OST tetap mengikuti lisensi asli kreator di archive.org.
+## Menambah proyek
+
+Tambahkan satu objek ke `data/projects.json` (slug, title, client, category, stack, year, summary, highlights, url, media) dan satu berkas media ke `assets/projects/`. Kategori: `aplikasi`, `web`, `ai`, `security`, `network`, `devops`, `research`. Tanpa `media`, kartu memakai ilustrasi generatif.
+
+## CV
+
+Sumber: `assets/cv/Agus-Setiawan-CV.html` (templat Photo Corporate dari [yanliudesign/resume-builder-skill](https://github.com/yanliudesign/resume-builder-skill), MIT). Cetak ke PDF A4 dari browser untuk memperbarui `Agus-Setiawan-CV.pdf`.

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  CV Agus Setiawan — templat "Photo Corporate" dari yanliudesign/resume-builder-skill (MIT).
+  Penyesuaian terhadap templat asli: ukuran halaman Letter → A4, dua halaman eksplisit,
+  bilah persentase keahlian diganti daftar berkelompok (tanpa angka karangan), bagian Referensi dihapus.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Agus Setiawan, Chief Technology Officer</title>
+<style>
+  :root { --ink: #1e2028; --muted: #6c6f78; --paper: #ffffff; --sidebar: #efeeeb; --outer: #e5e5e6; --banner: #2b2c37; --line: #cfcecb; }
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", "Arial", sans-serif; background: var(--outer); color: var(--ink); font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto; background: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 16px auto; box-shadow: 0 8px 30px rgba(0,0,0,.12); } }
+  @media screen and (max-width: 820px) { body { zoom: .46; } }
+  /* banner */
+  .banner { background: var(--banner); color: white; padding: 30px 0.5in 30px 2.2in; min-height: 1.5in; display: flex; flex-direction: column; justify-content: center; }
+  .banner h1 { font-size: 30pt; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; }
+  .banner .title { font-size: 12pt; letter-spacing: 1px; margin-top: 6px; color: #cfd2df; text-transform: capitalize; }
+  /* photo — circular overlap onto banner */
+  .photo { position: absolute; top: 20px; left: 0.35in; width: 1.55in; height: 1.55in; border-radius: 50%; background: #ddd; border: 6px solid var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 2; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.12); transform-origin: 50% 8%; }
+  /* body layout */
+  .body { display: grid; grid-template-columns: 2.1in 1fr; flex: 1; }
+  aside { background: var(--sidebar); padding: 0.9in 0.3in 0.4in 0.35in; }
+  .page.p2 aside, .page.p2 main { padding-top: 0.5in; }
+  main  { padding: 0.35in 0.45in 0.4in; }
+  h2 { font-size: 11pt; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; position: relative; padding-bottom: 6px; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 1.5px; background: var(--ink); }
+  section { margin-bottom: 20px; }
+  /* sidebar */
+  .about p { color: #333; }
+  aside .edu-block { margin-bottom: 10px; }
+  aside .edu-block .deg { font-weight: 700; font-size: 9.6pt; }
+  aside .edu-block .sch { color: var(--muted); font-size: 8.8pt; }
+  aside .edu-block .yr  { color: var(--muted); font-size: 8.8pt; }
+  .skill-group { margin-bottom: 9px; }
+  .skill-group .lbl { font-weight: 700; font-size: 9.2pt; }
+  .skill-group .items { color: #333; font-size: 8.8pt; }
+  /* main: contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-bottom: 20px; font-size: 9.2pt; }
+  .contact .item { display: flex; align-items: center; gap: 8px; }
+  .contact .icon { width: 16px; height: 16px; border: 1px solid var(--ink); border-radius: 3px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 6.5pt; font-weight: 700; }
+  .contact a { color: inherit; text-decoration: none; }
+  /* main: experience timeline */
+  .exp-item { position: relative; padding-left: 22px; margin-bottom: 13px; }
+  .exp-item::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); z-index: 1; }
+  .timeline { position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: 8px; width: 1px; background: var(--ink); }
+  .exp-item .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .exp-item .role { font-weight: 700; font-size: 10.2pt; }
+  .exp-item .when { color: var(--muted); font-style: italic; font-size: 8.8pt; white-space: nowrap; }
+  .exp-item .org { color: var(--muted); font-size: 8.8pt; margin-bottom: 4px; }
+  .exp-item ul { list-style: disc; padding-left: 16px; }
+  .exp-item ul li { margin-bottom: 2px; }
+  .exp-item p { color: #333; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="photo"><img src="../img/agus.png" alt="Foto Agus Setiawan"></div>
+
+  <div class="banner">
+    <h1>Agus Setiawan</h1>
+    <div class="title">Chief Technology Officer</div>
+  </div>
+
+  <div class="body">
+    <aside>
+      <section>
+        <h2>Pendidikan</h2>
+        <div class="edu-block">
+          <div class="deg">Sarjana (S1), Teknologi Informasi</div>
+          <div class="sch">Institut Teknologi Adhi Tama Surabaya</div>
+          <div class="yr">2009 – 2013</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Keahlian</h2>
+        <div class="skill-group"><div class="lbl">Backend</div><div class="items">Laravel / PHP, NestJS, Fastify, FastAPI / Python</div></div>
+        <div class="skill-group"><div class="lbl">Frontend</div><div class="items">Vue 3, React, Next.js, Nuxt, Inertia.js, TypeScript, Tailwind CSS</div></div>
+        <div class="skill-group"><div class="lbl">Data</div><div class="items">PostgreSQL, MySQL / MariaDB, Redis, Elasticsearch, InfluxDB</div></div>
+        <div class="skill-group"><div class="lbl">Infrastruktur &amp; DevOps</div><div class="items">Kubernetes (RKE), Docker, NGINX Plus, Pacemaker / Corosync, Grafana, ELK, Let's Encrypt</div></div>
+        <div class="skill-group"><div class="lbl">Keamanan</div><div class="items">NGINX App Protect WAF, respons insiden &amp; forensik, uji penetrasi (OWASP, PTES), Trend Micro Vision One, Cisco Secure Email Gateway, WireGuard</div></div>
+        <div class="skill-group"><div class="lbl">AI</div><div class="items">OCR (RapidOCR, PaddleOCR), vLLM, model visi-bahasa, InsightFace, ComfyUI</div></div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="contact">
+        <div class="item"><span class="icon">in</span> <a href="https://id.linkedin.com/in/agus-setiawan-1a123519b">linkedin.com/in/agus-setiawan-1a123519b</a></div>
+        <div class="item"><span class="icon">gh</span> <a href="https://github.com/agussang">github.com/agussang</a></div>
+        <div class="item"><span class="icon">w</span> <a href="https://agussang.github.io">agussang.github.io</a></div>
+        <div class="item"><span class="icon">id</span> Jawa Timur, Indonesia</div>
+      </div>
+
+      <section class="about">
+        <h2>Ringkasan</h2>
+        <p>Chief Technology Officer dengan latar belakang system engineering, jaringan, dan keamanan sejak 2015. Mengerjakan sistem dari arsitektur sampai operasional: sistem informasi pemerintah dan pendidikan, platform AI dokumen, WAF dan load balancer, Kubernetes, serta respons insiden.</p>
+      </section>
+
+      <section>
+        <h2>Pengalaman</h2>
+        <div class="timeline">
+          <div class="exp-item">
+            <div class="top"><div class="role">Chief Technology Officer</div><div class="when">2024 – Sekarang</div></div>
+            <div class="org">PT Digital Mahadata Prima</div>
+            <ul>
+              <li>Memimpin arsitektur dan pengembangan PrimaDoc, platform document intelligence on-premise: 103 operasi OpenAPI, 1.144 uji pytest dan 521 uji vitest pada rilis v2.1.1</li>
+              <li>Membangun dan memelihara sistem informasi untuk instansi pemerintah dan pendidikan, antara lain pelaporan kinerja 32 satuan kerja dan LMS multi-tenant dengan 10 kurikulum master</li>
+              <li>Mengoperasikan satu gerbang NGINX Plus dengan WAF di depan Kubernetes yang melayani 43 domain</li>
+              <li>Mengelola WAF dan cluster NGINX Plus aktif-siaga untuk operator terminal petikemas, termasuk rolling upgrade tanpa downtime</li>
+              <li>Menangani respons insiden, forensik, dan uji penetrasi; menyusun riset mitigasi PHP2Shell dan CVE NGINX</li>
+            </ul>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Assistant Manager System &amp; Development</div><div class="when">Okt 2020 – 2024</div></div>
+            <div class="org">PT Prima Mandiri Komunikasi · Surabaya</div>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Senior System Administrator</div><div class="when">Des 2019 – Okt 2020</div></div>
+            <div class="org">PT Prima Mandiri Komunikasi · Surabaya</div>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Information Technology Network Specialist</div><div class="when">Mar 2017 – Des 2019</div></div>
+            <div class="org">PT Prima Master Bank · Surabaya</div>
+            <ul>
+              <li>Network &amp; security engineer: pengelolaan keamanan jaringan komunikasi dan keamanan server</li>
+            </ul>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">System Engineer</div><div class="when">Sep 2015 – Feb 2017</div></div>
+            <div class="org">PT Anugerah Smartbit Indonesia · Surabaya</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="page p2">
+  <div class="body">
+    <aside>
+      <section>
+        <h2>Sertifikasi</h2>
+        <div class="edu-block"><div class="deg">Certified Associate in Project Management (CAPM)</div><div class="sch">Project Management Institute</div><div class="yr">2021 – 2024</div></div>
+        <div class="edu-block"><div class="deg">Architecting with Google Kubernetes Engine Specialization</div><div class="sch">Coursera</div><div class="yr">2020</div></div>
+        <div class="edu-block"><div class="deg">Architecting with GKE: Foundations</div><div class="sch">Coursera</div><div class="yr">2019</div></div>
+        <div class="edu-block"><div class="deg">Architecting with GKE: Workloads</div><div class="sch">Coursera</div><div class="yr">2019</div></div>
+        <div class="edu-block"><div class="deg">Google Cloud Platform Fundamentals: Core Infrastructure</div><div class="sch">Coursera</div><div class="yr">2019</div></div>
+        <div class="edu-block"><div class="deg">Kubernetes in the Google Cloud</div><div class="sch">Qwiklabs</div><div class="yr">2019</div></div>
+        <div class="edu-block"><div class="deg">DevOps Essentials</div><div class="sch">Qwiklabs</div><div class="yr">2019</div></div>
+      </section>
+
+      <section>
+        <h2>Portfolio</h2>
+        <p style="font-size:8.8pt;color:#333">Tangkapan layar, video, dan rincian 66 proyek dan riset tersedia di <strong>agussang.github.io</strong></p>
+      </section>
+    </aside>
+
+    <main>
+      <section>
+        <h2>Proyek Terpilih</h2>
+        <div class="timeline">
+          <div class="exp-item">
+            <div class="top"><div class="role">PrimaDoc — document intelligence on-premise</div><div class="when">2026</div></div>
+            <div class="org">FastAPI · PostgreSQL · React · vLLM · RapidOCR</div>
+            <p>OCR dan model visi-bahasa, klasifikasi 19 kelas dokumen, ekstraksi dengan bukti lokasi, tinjauan manusia, dan chat berbasis sitasi. Berjalan air-gapped.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Event by Indonesia</div><div class="when">2025 – 2026</div></div>
+            <div class="org">Kementerian Pariwisata RI · Laravel 12 · Next.js 16 · MySQL · MinIO</div>
+            <p>Platform manajemen event pariwisata nasional: pengajuan proposal dengan verifikasi berjenjang, direktori venue, dua bahasa, dan deploy produksi pada 4 VM.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">SIMPEL dan DashKin</div><div class="when">2022 – 2026</div></div>
+            <div class="org">BPSDM Perhubungan · Laravel 10 · Vue 3 · PostgreSQL · Kubernetes</div>
+            <p>Pelaporan lembaga diklat dengan API publik ber-token, tiga modul LSP baru, serta pelaporan capaian kinerja 32 satker dan 28 IKK yang menggantikan rekap Excel.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">LMS EduHub multi-tenant</div><div class="when">2026</div></div>
+            <div class="org">Politeknik Pelayaran · Laravel 10 · Nuxt 3 · MySQL · Docker</div>
+            <p>Katalog pelatihan bersama, 10 kurikulum master dengan 204 mata kuliah, sinkronisasi SIAKAD, dan sertifikat ber-QR.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Portal LPP TVRI: JDIH, PPID, SIPAKERI, tvri.go.id</div><div class="when">2025 – 2026</div></div>
+            <div class="org">Laravel 11/12 · Vue 3 · Inertia.js · Filament</div>
+            <p>Pembangunan ulang portal hukum, informasi publik, dan layanan magang/kunjungan/riset dari tumpukan lama, dengan SSO dan integrasi API JDIHN.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Website Terminal Petikemas Surabaya</div><div class="when">2025 – 2026</div></div>
+            <div class="org">Bun · React 18 · PostgreSQL · Docker · NGINX WAF</div>
+            <p>Migrasi dari IIS/ASP.NET ke Docker dengan SSR di balik WAF; waktu muat beranda turun dari 897 ms menjadi 16 ms, 85 kasus pemeliharaan ditutup.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Managed WAF dan cluster NGINX Plus HA</div><div class="when">2026</div></div>
+            <div class="org">Operator terminal petikemas · NGINX App Protect · Pacemaker · ELK · Grafana</div>
+            <p>Policy WAF per aplikasi, sinkronisasi konfigurasi antar node, dasbor SOC delapan bagian, laporan bulanan, dan upgrade bergulir tanpa downtime.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Load balancer multi-tenant dan Kubernetes</div><div class="when">2026</div></div>
+            <div class="org">NGINX Plus · Kubernetes/RKE · MariaDB · Let's Encrypt</div>
+            <p>Satu gerbang untuk 43 domain aplikasi pemerintah dan pendidikan, dengan perpanjangan sertifikat TLS tanpa menghentikan layanan.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Respons insiden, forensik, dan uji penetrasi</div><div class="when">2026</div></div>
+            <div class="org">Forensik Linux · OWASP Top 10 · PTES · CVSS v3.1</div>
+            <p>Containment, pengumpulan bukti, dan hardening pada server email, server virtualisasi, dan router; uji black-box non-destruktif dengan temuan terverifikasi.</p>
+          </div>
+          <div class="exp-item">
+            <div class="top"><div class="role">Riset PHP2Shell dan CVE NGINX</div><div class="when">2026</div></div>
+            <div class="org">PHP · NGINX App Protect · HTTP/2</div>
+            <p>Inventaris versi, mitigasi sementara, aktivasi signature WAF, dan video edukasi alur penanganan defensif enam langkah.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
