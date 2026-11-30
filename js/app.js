@@ -21,6 +21,7 @@ const ICONS = {
   devops: '<path d="M4 7h10a4 4 0 010 8H8"/><path d="M11 12l-3 3 3 3"/><circle cx="18" cy="18" r="2"/>',
   research: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.700-4.700M9 11h4M11 9v4"/>',
   play: '<path d="M8 5.500v13l11-6.500-11-6.500z"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/>',
   down: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
@@ -37,6 +38,9 @@ const view = $('#view');
 const sheet = $('#detail');
 const scrim = $('#scrim');
 let lastFocus = null;
+let detailPushed = false;   // true bila detail dibuka lewat navigasi di dalam aplikasi
+const BACKDROP = [$('.k-nav'), view, $('.site-footer')];
+const setBackdropInert = (on) => BACKDROP.forEach((el) => el && el.toggleAttribute('inert', on));
 
 /* ---------- Data ---------- */
 async function load() {
@@ -52,7 +56,7 @@ async function load() {
 function media(p, { eager = false, controls = false } = {}) {
   const m = p.media;
   if (m?.type === 'video') {
-    return `<video src="${esc(m.src)}" poster="${esc(m.poster || '')}" muted loop playsinline preload="${eager ? 'metadata' : 'none'}" ${controls ? 'controls' : 'data-autoplay'} aria-label="Video ${esc(p.title)}"></video>`;
+    return `<video src="${esc(m.src)}" poster="${esc(m.poster || '')}" muted loop playsinline preload="${eager ? 'metadata' : 'none'}" ${controls ? '' : 'data-autoplay'} aria-label="Video ${esc(p.title)}"></video>${controls ? `<button class="btn btn--quiet video-toggle t-footnote" type="button" data-video-toggle aria-pressed="false">${icon('play')}<span>Putar</span></button>` : ''}`;
   }
   if (m?.type === 'image') {
     const focus = /^[a-z0-9% ]+$/i.test(m.focus || '') ? ` style="object-position:${m.focus}"` : '';
@@ -74,8 +78,11 @@ function card(p, span = '', i = 0) {
 }
 
 function hrefFor(slug) {
-  const { path } = parseHash();
-  return `#/${path}?p=${encodeURIComponent(slug)}`;
+  const { path, params } = parseHash();
+  const keep = new URLSearchParams();
+  if (CAT[params.get('f')]) keep.set('f', params.get('f'));
+  keep.set('p', slug);
+  return `#/${esc(path)}?${keep}`;
 }
 
 /* ---------- Tampilan: Beranda ---------- */
@@ -167,7 +174,7 @@ function listFor(scope) {
   return state.projects.filter((p) => {
     if (scope === 'riset' && p.category !== 'research') return false;
     if (scope === 'karya' && state.filter !== 'semua' && p.category !== state.filter) return false;
-    if (!q) return true;
+    if (!q || scope !== 'karya') return true;
     return [p.title, p.client, p.summary, ...(p.stack || [])].join(' ').toLowerCase().includes(q);
   });
 }
@@ -188,7 +195,8 @@ function viewWork() {
       </div>
       <label class="search t-subhead">${icon('search')}<input class="t-subhead" type="search" id="q" placeholder="Cari proyek" value="${esc(state.q)}" aria-label="Cari proyek" autocomplete="off"></label>
     </div>
-    <div class="bento" id="grid" aria-live="polite">${gridHTML('karya')}</div>
+    <p class="result-count t-footnote" role="status" id="count">${countText('karya')}</p>
+    <div class="bento" id="grid">${gridHTML('karya')}</div>
   </section>`;
 }
 
@@ -202,6 +210,11 @@ function viewResearch() {
     </div>
     <div class="bento" id="grid">${gridHTML('riset')}</div>
   </section>`;
+}
+
+function countText(scope) {
+  const n = listFor(scope).length;
+  return n ? `${n} proyek ditampilkan` : 'Tidak ada proyek yang cocok';
 }
 
 function gridHTML(scope) {
@@ -271,7 +284,7 @@ function viewCV() {
 /* ---------- Detail proyek ---------- */
 function detailHTML(p) {
   return `
-  <button class="btn detail-close" data-close aria-label="Tutup">${icon('close')}</button>
+  <div class="detail-bar"><button class="btn detail-close" data-close aria-label="Tutup">${icon('close')}</button></div>
   <div class="detail-media">${media(p, { eager: true, controls: p.media?.type === 'video' })}</div>
   <div class="detail-body">
     <div>
@@ -302,19 +315,34 @@ function openDetail(slug) {
   requestAnimationFrame(() => {
     sheet.classList.add('is-open'); scrim.classList.add('is-open');
     document.body.classList.add('is-locked');
+    setBackdropInert(true);
     $('[data-close]', sheet)?.focus({ preventScroll: true });
-    const v = $('video', sheet); if (v) v.play().catch(() => {});
+    const v = $('video', sheet); if (v && !reduceMotion.matches) v.play().then(() => syncToggle(v)).catch(() => {});
   });
 }
+
+// Tombol putar/jeda sendiri: kontrol bawaan <video> menelan Escape dan menjebak fokus.
+function syncToggle(v) {
+  const b = $('[data-video-toggle]', sheet); if (!b) return;
+  const playing = !v.paused;
+  b.setAttribute('aria-pressed', String(playing));
+  b.innerHTML = `${icon(playing ? 'pause' : 'play')}<span>${playing ? 'Jeda' : 'Putar'}</span>`;
+}
+sheet.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-video-toggle], video')) return;
+  const v = $('video', sheet); if (!v) return;
+  (v.paused ? v.play() : Promise.resolve(v.pause())).then(() => syncToggle(v)).catch(() => {});
+});
 
 function closeDetail(silent = false) {
   if (!sheet.classList.contains('is-open') && sheet.hidden) return;
   sheet.classList.remove('is-open'); scrim.classList.remove('is-open');
   document.body.classList.remove('is-locked');
+  setBackdropInert(false);
   $('video', sheet)?.pause();
   delete sheet.dataset.slug;
   setTimeout(() => { if (!sheet.classList.contains('is-open')) { sheet.hidden = true; sheet.innerHTML = ''; } }, 400);
-  if (!silent) lastFocus?.focus?.({ preventScroll: true });
+  if (!silent) (lastFocus?.isConnected ? lastFocus : view).focus({ preventScroll: true });
 }
 
 /* ---------- Router ---------- */
@@ -327,12 +355,16 @@ function parseHash() {
 const ROUTES = { '': viewHome, karya: viewWork, riset: viewResearch, cv: viewCV };
 const TITLES = { '': 'Agus Setiawan — Chief Technology Officer', karya: 'Karya — Agus Setiawan', riset: 'Riset — Agus Setiawan', cv: 'CV — Agus Setiawan' };
 let currentPath = null;
+let routed = false;
+const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
 
 function route() {
   const { path, params } = parseHash();
-  const key = path in ROUTES ? path : '';
-  const f = params.get('f');
-  if (key === 'karya' && f && CAT[f] && state.filter !== f) { state.filter = f; currentPath = null; }
+  const key = Object.hasOwn(ROUTES, path) ? path : '';
+  if (key === 'karya') {
+    const want = CAT[params.get('f')] ? params.get('f') : 'semua';
+    if (state.filter !== want) { state.filter = want; currentPath = null; }
+  }
 
   const render = () => {
     view.innerHTML = ROUTES[key]();
@@ -345,13 +377,15 @@ function route() {
   if (currentPath !== key) {
     const first = currentPath === null;
     currentPath = key;
-    if (!first && document.startViewTransition && !reduceMotion.matches) document.startViewTransition(() => { render(); window.scrollTo(0, 0); });
-    else { render(); if (!first) window.scrollTo(0, 0); }
+    if (!first && document.startViewTransition && !reduceMotion.matches) document.startViewTransition(() => { render(); toTop(); });
+    else { render(); if (!first) toTop(); }
     if (!first) view.focus({ preventScroll: true });
   }
 
   const slug = params.get('p');
-  if (slug) openDetail(slug); else closeDetail();
+  if (slug) { if (!sheet.classList.contains('is-open')) detailPushed = routed; openDetail(slug); }
+  else { detailPushed = false; closeDetail(); }
+  routed = true;
 }
 
 /* ---------- Efek ---------- */
@@ -405,6 +439,7 @@ view.addEventListener('pointerout', (e) => {
 function refreshGrid() {
   const grid = $('#grid'); if (!grid) return;
   const scope = currentPath === 'riset' ? 'riset' : 'karya';
+  const count = $('#count'); if (count) count.textContent = countText(scope);
   const apply = () => { grid.innerHTML = gridHTML(scope); $$('.reveal', grid).forEach((el) => el.classList.add('is-in')); $$('video[data-autoplay]', grid).forEach((v) => videoIO.observe(v)); };
   if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply); else apply();
 }
@@ -419,22 +454,19 @@ view.addEventListener('input', (e) => { if (e.target.id === 'q') { state.q = e.t
 
 // Tutup detail.
 function dismiss() {
+  if (detailPushed) { history.back(); return; }   // dibuka dari dalam aplikasi: kembali satu langkah
   const { path, params } = parseHash(); params.delete('p');
   const q = params.toString();
-  location.hash = `#/${path}${q ? `?${q}` : ''}`;
+  history.replaceState(null, '', `#/${path}${q ? `?${q}` : ''}`);   // deep link: ganti entri, jangan tambah
+  route();
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) dismiss(); });
 document.addEventListener('keydown', (e) => {
-  if (!sheet.classList.contains('is-open')) return;
-  if (e.key === 'Escape') dismiss();
-  if (e.key === 'Tab') {   // jaga fokus tetap di dalam dialog
-    const f = $$('a[href], button, video[controls], [tabindex]:not([tabindex="-1"])', sheet);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
+  if (e.key !== 'Escape' || !sheet.classList.contains('is-open')) return;
+  e.preventDefault(); dismiss();
 });
+
+$('.skip').addEventListener('click', (e) => { e.preventDefault(); view.focus(); view.scrollIntoView(); });
 
 /* ---------- Mulai ---------- */
 function footer() {

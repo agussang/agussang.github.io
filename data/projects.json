@@ -20,8 +20,8 @@
   "summary": "Platform document intelligence on-premise dan air-gapped: dokumen PDF/foto dibaca OCR dan model visi-bahasa, diklasifikasi, diekstraksi field-nya dengan bukti lokasi, ditinjau manusia, lalu dapat dicari dan ditanyai lewat chat berbasis sitasi.",
   "highlights": [
    "Alur ingest, security gate, OCR router CPU/GPU, klasifikasi bertingkat, ekstraksi ber-grounding, human review, indeks hibrida dan DocChat",
-   "19 kelas dokumen aktif, 13 peran, 26 izin, 103 operasi OpenAPI, migrasi Alembic 0001-0028 (README v2.1.1)",
-   "Gerbang rilis v2.1.1 lolos 13 butir; uji otomatis 1.144 pytest dan 521 vitest (README)"
+   "19 kelas dokumen aktif, 13 peran, 26 izin, 103 operasi OpenAPI, migrasi Alembic 0001-0028",
+   "Gerbang rilis v2.1.1 lolos 13 butir; uji otomatis 1.144 pytest dan 521 vitest"
   ],
   "url": null,
   "media": {
@@ -107,7 +107,7 @@
   "role": "Pengembang dan pemelihara",
   "summary": "Pemeliharaan, pengembangan, dan migrasi situs resmi TPS Surabaya dari arsitektur lama (IIS/ASP.NET + CMS Prasi) ke Docker + Bun + SSR di balik NGINX WAF, termasuk hardening keamanan, 2FA email OTP, dan caching HTML sisi server.",
   "highlights": [
-   "Performa beranda 897 ms menjadi 16 ms dengan caching HTML sisi server (laporan pelaksanaan Mei 2026)",
+   "Performa beranda 897 ms menjadi 16 ms dengan caching HTML sisi server",
    "85 kasus pemeliharaan ditutup, 41 di antaranya pembaruan keamanan (Okt 2025 s.d. Mei 2026)",
    "WAF NGINX App Protect memblokir 10 dari 10 skenario uji"
   ],
@@ -383,9 +383,9 @@
   "role": null,
   "summary": "Sistem web multi-peran untuk mengelola medical check-up karyawan: data pekerja, surat pengantar, pelaksanaan dan berkas MCU, monitoring derajat kesehatan dan kelaikan kerja, serta modul TAD, Security, dan Setting. Backend Laravel dengan frontend Vue terpisah.",
   "highlights": [
-   "Dashboard monitoring dengan 12+ jenis grafik interaktif dan ekspor Excel (dokumen penawaran)",
+   "Dashboard monitoring dengan 12+ jenis grafik interaktif dan ekspor Excel",
    "Modul: Admin Utama, TAD, Security, Setting, ditambah pengembangan modul Pasangan",
-   "Push notification, audit trail, soft delete dengan restore (dokumen penawaran)"
+   "Push notification, audit trail, soft delete dengan restore"
   ],
   "url": null,
   "media": {
@@ -415,7 +415,7 @@
   "highlights": [
    "Modul: auth JWT, klaster, unit, penghuni, billing, tiket, fasilitas, keamanan/visitor, PPOB, IoT, langganan SaaS, onboarding, audit log",
    "Arsitektur multi-tenant (peran SUPER_ADMIN, ADMIN, STAFF, SECURITY) dengan filter per klaster",
-   "33 tes e2e API penghuni lulus (tercatat di CLAUDE.md)"
+   "33 tes e2e API penghuni lulus"
   ],
   "url": null,
   "media": {
@@ -495,7 +495,7 @@
   "summary": "Sistem pelaporan lembaga diklat: backend API dan SPA Vue 3 yang melayani lemdik, Pusbang, dan pimpinan, termasuk API-Public bagi lemdik untuk mengirim data pelatihan dan pendidikan.",
   "highlights": [
    "API-Public ber-token dengan 3 grup peran (pendidikan, umum, pelatihan) dan log tiap request",
-   "Repo backend 1.182 commit dan frontend 915 commit (git 2022-10 s.d. 2026)",
+   "Repo backend 1.182 commit dan frontend 915 commit",
    "Berjalan sebagai pod Kubernetes dengan frontend statis dalam image"
   ],
   "url": "https://simpel.bpsdm.kemenhub.go.id",
@@ -609,7 +609,7 @@
   "highlights": [
    "Dashboard live dengan auto-refresh 30 detik dan laporan ekspor XLSX/PDF",
    "RBAC 6 peran (SuperAdmin, TenantAdmin, Operator, AdminPenjualan, Manajemen, Auditor) dan audit log",
-   "Tes E2E 11/11 lulus (Playwright), menurut laporan sistem 9 Mei 2026"
+   "Tes E2E 11/11 lulus (Playwright)"
   ],
   "url": null,
   "media": {
@@ -665,7 +665,7 @@
   "highlights": [
    "4 jalur pendaftaran dengan jadwal dan pagu per jalur",
    "Seleksi anti race condition (transaksi + lockForUpdate) dan log seleksi",
-   "31 halaman diuji end-to-end dengan Playwright (laporan 7 Januari 2026)"
+   "31 halaman diuji end-to-end dengan Playwright"
   ],
   "url": null,
   "media": {
@@ -757,7 +757,7 @@
   "highlights": [
    "Satu pipeline work_order dengan flow_template, bukan percabangan per partner",
    "Milestone M1–M3 selesai di main; M4 dalam perencanaan",
-   "808 commit dalam Sept 2026 (git 2026-09-05 s.d. 2026-09-30)"
+   "808 commit dalam Sept 2026"
   ],
   "url": null,
   "media": null,
@@ -1059,7 +1059,7 @@
   "role": "Lead developer",
   "summary": "Refactor situs resmi tvri.go.id dari CodeIgniter 3 ke Laravel 11 + Vue 3 + Inertia: beranda dengan slider berita, majalah, stasiun daerah, mode gelap/terang, PWA, SSO dengan Super App, dan editor konten.",
   "highlights": [
-   "Periode refactor 20-31 Desember 2025 (laporan refactoring bertanggal 5 Januari 2026)",
+   "Periode refactor 20-31 Desember 2025",
    "Fitur: mode gelap/terang, PWA, SSO, fitur AI untuk produktivitas konten, stasiun daerah dengan admin mandiri",
    "Berjalan di Docker (app, queue, scheduler) pada server produksi TVRI"
   ],
@@ -1508,7 +1508,7 @@
   "role": null,
   "summary": "Peningkatan platform e-journal JKI: upgrade bertahap OJS 3.3 ke 3.5, stack baru berbasis Docker di balik NGINX Plus WAF, pertahanan unggahan berlapis, plugin OJS kustom, dan paparan 'Mengenal JKI'.",
   "highlights": [
-   "Uji WAF 12 dari 12 lulus; Googlebot asli lolos dan yang palsu ditolak 403 (SUMBER.md paparan, 20 Nov 2026)",
+   "Uji WAF 12 dari 12 lulus; Googlebot asli lolos dan yang palsu ditolak 403",
    "141 artikel terbit di 17 nomor terbitan; 143 DOI terdaftar di Crossref",
    "Plugin kustom: jkiUploadGuard, jkiRoleAssign, jkiRegisterHelp, jkiAffiliationCheck"
   ],

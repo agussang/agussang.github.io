@@ -92,7 +92,9 @@ h1, h2, h3, p { margin: 0; }
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 60%);
   transition: opacity var(--dur-2) var(--ease); }
 .pcard:hover::after { opacity: 1; }
-.pcard:active { transform: scale(.985); }
+.js .pcard.reveal.is-in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform var(--dur-2) var(--spring), opacity var(--dur-3) var(--ease); transition-delay: 0s, calc(var(--i, 0) * 70ms); }
+.pcard:active, .js .pcard.reveal.is-in:active { transform: scale(.985); }
 .pcard-media { position: relative; flex: 1 1 auto; aspect-ratio: 16 / 10; background: var(--media-shade); overflow: hidden; }
 .pcard-media > img, .pcard-media > video, .pcard-media > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
   transition: transform var(--dur-3) var(--ease); }
@@ -119,7 +121,8 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- Bidang keahlian ---------- */
 .domain { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); min-height: 240px; text-decoration: none; color: var(--label);
   transition: transform var(--dur-2) var(--spring); }
-.domain:hover { transform: translateY(-4px); }
+.domain:hover, .js .domain.reveal.is-in:hover { transform: translateY(-4px); }
+.js .domain.reveal.is-in { transition: transform var(--dur-2) var(--spring), opacity var(--dur-3) var(--ease); transition-delay: 0s, calc(var(--i, 0) * 70ms); }
 .domain .k-stat-sm { color: var(--label); }
 .domain p.t-subhead { color: var(--label-2); margin-top: var(--s-1); }
 .domain .ico { width: 28px; height: 28px; color: var(--tint-text); }
@@ -148,6 +151,7 @@ h1, h2, h3, p { margin: 0; }
 .search input::placeholder { color: var(--label-3); }
 .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (pointer: coarse) { .search { min-height: var(--hit); } }
+.result-count { color: var(--label-2); margin: calc(var(--s-4) * -1) 0 var(--s-4); }
 .empty { text-align: center; color: var(--label-2); padding: var(--s-16) 0; }
 
 /* ---------- Detail proyek (sheet buram di atas tirai) ---------- */
@@ -156,6 +160,10 @@ h1, h2, h3, p { margin: 0; }
 .detail-media { position: relative; background: var(--media-shade); }
 .detail-media > img, .detail-media > video, .detail-media > svg { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 @media (min-width: 900px) { .detail-media > img, .detail-media > video, .detail-media > svg { max-height: 54dvh; } }
+.video-toggle { position: absolute; left: var(--s-4); bottom: var(--s-4); z-index: 2; min-height: var(--hit-fine); padding: 0 var(--s-3); background: var(--bg-3); color: var(--label); }
+.video-toggle svg { width: 14px; height: 14px; }
+.detail-media > video { cursor: pointer; }
+@media (pointer: coarse) { .video-toggle { min-height: var(--hit); } }
 .detail-body { display: grid; gap: var(--s-6); padding: var(--s-8); }
 .detail-body .t-body { color: var(--label); }
 .detail-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-4); }
@@ -163,7 +171,8 @@ h1, h2, h3, p { margin: 0; }
 .detail-kv dd { margin: var(--s-1) 0 0; }
 .detail ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-2); }
 .detail .stack { display: flex; gap: var(--s-2); flex-wrap: wrap; }
-.detail-close { position: absolute; top: var(--s-4); right: var(--s-4); z-index: 3; width: var(--hit); min-height: var(--hit); padding: 0; background: var(--bg-3); color: var(--label); box-shadow: var(--glass-shadow); }
+.detail-bar { position: sticky; top: 0; z-index: 3; height: 0; display: flex; justify-content: flex-end; }
+.detail-close { margin: var(--s-4); flex: none; width: var(--hit); min-height: var(--hit); padding: 0; background: var(--bg-3); color: var(--label); box-shadow: var(--glass-shadow); }
 .detail-close svg { width: 18px; height: 18px; }
 @media (min-width: 900px) {
   .sheet.detail { inset: 50% auto auto 50%; width: min(980px, 92vw); max-height: 90dvh; border-radius: var(--r-xl);
